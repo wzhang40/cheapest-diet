@@ -1,0 +1,28 @@
+food_id,name,cost_per_unit,units_per_day,reduced_cost
+flour_white,"Wheat flour, white, all-purpose, enriched",0.856261,0,0.745289
+flour_whole_wheat,"Wheat flour, whole grain",1.01036,0,0.750229
+rice_white,"Rice, white, long grain, enriched, uncooked",0.378285,0,0.27724
+pasta_dry,"Spaghetti/macaroni, dry, enriched",0.454254,0,0.30312
+oats_rolled,"Oats, rolled, dry",0.478677,0,0.198519
+beans_pinto_dry,"Beans, dried (pinto)",0.636507,0.642818,2.32037e-14
+lentils_dry,"Lentils, dried",0.446649,0.786041,2.22045e-16
+peanut_butter,"Peanut butter, smooth",0.35097,1.65312,1.4877e-14
+oil_soybean,Vegetable (soybean) oil,0.273145,0.246738,6.27276e-15
+sugar_white,"Sugar, white, granulated",0.205688,0,0.154674
+salt_iodized,"Salt, table, iodized",0.127527,0.0105554,0
+milk_whole,"Milk, whole, vitamin D added",0.107249,0,0.00955833
+milk_powder_nonfat,"Milk powder, nonfat, instant, vitamins A and D added",1.12035,0.446636,0
+eggs,"Eggs, large",0.490734,0.839717,1.60982e-15
+cheese_cheddar,"Cheese, cheddar",1.29908,0,0.96299
+chicken_whole,"Chicken, whole, raw",0.847776,0,0.67958
+chicken_legs,"Chicken legs, bone-in, raw",0.647206,0,0.506306
+beef_ground,"Beef, ground, 80% lean, raw",1.74383,0,1.55894
+potatoes,"Potatoes, white, raw",0.411838,0,0.199443
+cabbage,"Cabbage, green, raw",0.275364,0.544041,0
+carrots,"Carrots, raw",0.378448,0,0.224083
+onions,"Onions, yellow, raw",0.352723,0,0.260362
+tomatoes,"Tomatoes, red, raw",0.673824,0,0.542568
+lettuce_romaine,"Lettuce, romaine, raw",0.939906,0,0.738671
+bananas,"Bananas, raw",0.222181,0,0.0638606
+strawberries,"Strawberries, raw",1.16302,0,0.899527
+multivitamin,"Multivitamin/multimineral tablet (Equate Complete, Adults)",0.0491,1,0

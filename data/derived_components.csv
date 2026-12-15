@@ -1,0 +1,2 @@
+component,unit,expression,description
+fat_energy_over_35pct,kcal,9*fat_g - 0.35*energy_kcal,"Calories from fat minus 35% of all calories. Add a limit 'max 0' to keep fat at or below 35% of energy (not used by default: it guards against long-term disease risk, not survival)."

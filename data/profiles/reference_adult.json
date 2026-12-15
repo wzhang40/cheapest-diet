@@ -1,0 +1,6 @@
+{
+  "name": "Reference adult",
+  "description": "Healthy adult aged 19-50, 70 kg, needing 2,000 kcal a day. Minimums use the higher of the male and female values so one plan fits either; upper limits are the adult ULs.",
+  "body_weight_kg": 70,
+  "energy_kcal": 2000
+}

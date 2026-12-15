@@ -1,0 +1,44 @@
+component,unit,usda_sr28_numbers,usda_factor,if_missing,description
+energy_kcal,kcal,208,1,unknown,Food energy
+protein_g,g,203,1,unknown,Protein
+carbohydrate_g,g,205,1,unknown,"Carbohydrate, by difference"
+fat_g,g,204,1,unknown,Total fat (reported only; no limit in the reference profile)
+fiber_g,g,291,1,unknown,Total dietary fiber
+linoleic_acid_g,g,618,1,unknown,"18:2 fatty acids (almost all linoleic acid, an essential omega-6 fat)"
+alpha_linolenic_acid_g,g,619,1,unknown,"18:3 fatty acids (almost all alpha-linolenic acid, an essential omega-3 fat)"
+histidine_mg,mg,512,1000,unknown,Histidine (USDA reports grams; x1000 = mg)
+isoleucine_mg,mg,503,1000,unknown,Isoleucine
+leucine_mg,mg,504,1000,unknown,Leucine
+lysine_mg,mg,505,1000,unknown,Lysine
+methionine_cysteine_mg,mg,506+507,1000,unknown,Methionine + cystine (sulfur amino acids)
+phenylalanine_tyrosine_mg,mg,508+509,1000,unknown,Phenylalanine + tyrosine (aromatic amino acids)
+threonine_mg,mg,502,1000,unknown,Threonine
+tryptophan_mg,mg,501,1000,unknown,Tryptophan
+valine_mg,mg,510,1000,unknown,Valine
+vitamin_a_rae_ug,ug,320,1,unknown,"Vitamin A, retinol activity equivalents"
+retinol_ug,ug,319,1,unknown,Preformed vitamin A (retinol); the upper limit applies to this form only
+vitamin_c_mg,mg,401,1,unknown,Vitamin C
+vitamin_d_ug,ug,328,1,unknown,Vitamin D (D2 + D3)
+vitamin_e_mg,mg,323,1,unknown,Vitamin E (alpha-tocopherol)
+vitamin_k_ug,ug,430,1,unknown,Vitamin K (phylloquinone)
+thiamin_mg,mg,404,1,unknown,Thiamin (vitamin B1)
+riboflavin_mg,mg,405,1,unknown,Riboflavin (vitamin B2)
+niacin_mg,mg,406,1,unknown,Niacin (preformed; ignores niacin made from tryptophan)
+vitamin_b6_mg,mg,415,1,unknown,Vitamin B6
+folate_dfe_ug,ug,435,1,unknown,"Folate, dietary folate equivalents"
+folic_acid_ug,ug,431,1,unknown,Folic acid (synthetic form; the upper limit applies to this form only)
+vitamin_b12_ug,ug,418,1,unknown,Vitamin B12
+pantothenic_acid_mg,mg,410,1,unknown,Pantothenic acid (vitamin B5)
+choline_mg,mg,421,1,unknown,Choline
+calcium_mg,mg,301,1,unknown,Calcium
+copper_mg,mg,312,1,unknown,Copper
+iodine_ug,ug,,,unknown,Iodine (not in USDA SR28; values come from label_nutrients.csv)
+iron_mg,mg,303,1,unknown,Iron
+magnesium_mg,mg,304,1,unknown,Magnesium from all sources
+magnesium_supplement_mg,mg,,,zero,Magnesium from supplements only (the upper limit applies to this only)
+manganese_mg,mg,315,1,unknown,Manganese
+phosphorus_mg,mg,305,1,unknown,Phosphorus
+potassium_mg,mg,306,1,unknown,Potassium
+selenium_ug,ug,317,1,unknown,Selenium
+sodium_mg,mg,307,1,unknown,Sodium
+zinc_mg,mg,309,1,unknown,Zinc

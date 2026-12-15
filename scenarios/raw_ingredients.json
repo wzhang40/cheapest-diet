@@ -1,0 +1,17 @@
+{
+  "name": "Raw ingredients, home cooking",
+  "description": "Raw and minimally processed ingredients cooked at home on an electric stove. Hands-on cooking time counts as a cost.",
+  "foods": "../data/foods_raw_ingredients.csv",
+  "profile": "../data/profiles/reference_adult.json",
+  "limit_rules": "../data/limit_rules.csv",
+  "nutrient_map": "../data/nutrient_map.csv",
+  "usda_extract": "../data/usda_sr28_extract.csv",
+  "label_nutrients": "../data/label_nutrients.csv",
+  "derived_components": "../data/derived_components.csv",
+  "electricity_usd_per_kwh": 0.194,
+  "time_value_usd_per_hour": 7.25,
+  "notes": [
+    "Prices: BLS U.S. city average, November 2026, or Walmart.com, December 2026 (see the foods file).",
+    "Electricity: BLS U.S. city average, November 2026. Time: federal minimum wage."
+  ]
+}

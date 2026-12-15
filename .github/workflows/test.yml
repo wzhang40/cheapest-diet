@@ -1,0 +1,69 @@
+# Runs the checks on GitHub's computers whenever the code changes.
+# Actions are pinned to exact commits, so a changed tag cannot slip in different code.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    # The tool and its tests use only Python's standard library, so nothing is installed.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Unit tests (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          python3 --version
+          python3 -m unittest -v
+      - name: Unit tests (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          python --version
+          python -m unittest -v
+
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Security policy and risky-code checks
+        run: node tests/page-check.mjs index.html
+
+  live-page:
+    # After a push to main, GitHub Pages publishes the site. This waits until the live page is
+    # byte-for-byte the committed index.html. The query string asks the cache for a fresh copy.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Wait for the live page to match index.html
+        run: |
+          for try in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 30 -o live.html "https://wzhang40.github.io/cheapest-diet/?commit=$GITHUB_SHA" && cmp -s index.html live.html; then
+              echo "The live page matches index.html: sha256 $(sha256sum < index.html | cut -c1-64)"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "The live page still differs from index.html after 10 minutes"
+          exit 1

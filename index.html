@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-97IYkQ/sUCAiBjLrzygFcHwNNf/svFwKxXfKHVL8k9k='; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheapest diet</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+  th, td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .cost { font-size: 1.25rem; font-weight: 600; margin: 0.25rem 0; }
+  .note, footer { font-size: 0.9rem; opacity: 0.85; }
+  section { margin: 2rem 0; }
+</style>
+</head>
+<body>
+<header>
+<h1>The cheapest diet that meets U.S. nutrient targets</h1>
+<p>A small open tool that uses linear programming to find the lowest-cost amounts of foods that keep about 40 nutrients between the U.S. recommended minimums and safe maximums for a reference adult (70 kg, 2,000 kcal a day). It finds a diet you could live on, not one you would enjoy, and it is a math model, not medical or dietary advice.</p>
+</header>
+<main>
+<section aria-labelledby="raw_ingredients">
+<h2 id="raw_ingredients">Raw ingredients, home cooking</h2>
+<p class="cost">$2.52 a day ($920 a year)</p>
+<p>Raw and minimally processed ingredients cooked at home on an electric stove. Hands-on cooking time counts as a cost.</p>
+<table>
+<tr><th>Food</th><th class="n">Eat per day</th><th class="n">Cost per day</th></tr>
+<tr><td>Peanut butter, smooth</td><td class="n">165 g</td><td class="n">$0.58</td></tr>
+<tr><td>Milk powder, nonfat, instant, vitamins A and D added</td><td class="n">45 g</td><td class="n">$0.50</td></tr>
+<tr><td>Eggs, large</td><td class="n">84 g</td><td class="n">$0.41</td></tr>
+<tr><td>Beans, dried (pinto)</td><td class="n">64 g</td><td class="n">$0.41</td></tr>
+<tr><td>Lentils, dried</td><td class="n">79 g</td><td class="n">$0.35</td></tr>
+<tr><td>Cabbage, green, raw</td><td class="n">54 g</td><td class="n">$0.15</td></tr>
+<tr><td>Vegetable (soybean) oil</td><td class="n">25 g</td><td class="n">$0.07</td></tr>
+<tr><td>Multivitamin/multimineral tablet (Equate Complete, Adults)</td><td class="n">1.00 tablet</td><td class="n">$0.05</td></tr>
+<tr><td>Salt, table, iodized</td><td class="n">1 g</td><td class="n">$0.00</td></tr>
+</table>
+<p class="note">9 of 27 foods chosen. Every nutrient total, the rules that set the price, and the sources: <a href="https://github.com/wzhang40/cheapest-diet/blob/main/results/raw_ingredients/summary.md">full results</a>.</p>
+</section>
+<section aria-labelledby="ready_to_eat">
+<h2 id="ready_to_eat">Ready-to-eat store foods, water only</h2>
+<p class="cost">$4.42 a day ($1,613 a year)</p>
+<p>Foods sold ready to eat, including multi-ingredient packaged foods, for someone with only filtered room-temperature water: no stove, no hot water and no refrigerator. No fuel or labor cost.</p>
+<table>
+<tr><th>Food</th><th class="n">Eat per day</th><th class="n">Cost per day</th></tr>
+<tr><td>Milk powder, nonfat, vitamins A and D added (mixed with water)</td><td class="n">149 g</td><td class="n">$1.62</td></tr>
+<tr><td>Pink salmon, canned, with bones and liquid</td><td class="n">162 g</td><td class="n">$1.34</td></tr>
+<tr><td>Rolled oats, soaked in water (not cooked)</td><td class="n">125 g</td><td class="n">$0.44</td></tr>
+<tr><td>Cabbage, green, raw</td><td class="n">160 g</td><td class="n">$0.34</td></tr>
+<tr><td>Peanut butter, smooth</td><td class="n">96 g</td><td class="n">$0.34</td></tr>
+<tr><td>Pinto beans, canned, with liquid</td><td class="n">144 g</td><td class="n">$0.28</td></tr>
+<tr><td>Vegetable (soybean) oil</td><td class="n">17 g</td><td class="n">$0.05</td></tr>
+<tr><td>Multivitamin/multimineral tablet (Equate Complete, Adults)</td><td class="n">0.37 tablet</td><td class="n">$0.02</td></tr>
+</table>
+<p class="note">8 of 28 foods chosen. Every nutrient total, the rules that set the price, and the sources: <a href="https://github.com/wzhang40/cheapest-diet/blob/main/results/ready_to_eat/summary.md">full results</a>.</p>
+</section>
+<section aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<p>Each food is a column of nutrient amounts and a price. The tool chooses how much of each food to eat so that every nutrient total stays inside its range and the total cost is as small as possible, then proves with shadow prices that no cheaper diet exists. The <a href="https://github.com/wzhang40/cheapest-diet/blob/main/TUTORIAL.md">tutorial</a> explains every step with high-school algebra, starting from a rice-and-beans example you can solve by hand. The <a href="https://github.com/wzhang40/cheapest-diet/blob/main/README.md">README</a> lists the limits and how to change foods, prices and targets.</p>
+</section>
+</main>
+<footer>
+<p>Data: USDA National Nutrient Database (SR28), BLS average prices, NIH Office of Dietary Supplements, National Academies Dietary Reference Intakes, and Walmart.com listing prices. Product names are trademarks of their owners. This page has no script and loads nothing from other sites.</p>
+<p>Source: <a href="https://github.com/wzhang40/cheapest-diet">wzhang40/cheapest-diet</a> (MIT licence)</p>
+</footer>
+</body>
+</html>

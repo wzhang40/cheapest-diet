@@ -1,0 +1,30 @@
+nutrients_from,component,amount_per_unit,source,note
+label:equate_complete_adults,vitamin_a_rae_ug,1050,Supplement Facts (Target/Walmart listing),117% DV of 900 ug
+label:equate_complete_adults,retinol_ug,745.5,Supplement Facts (Walmart listing),Label: 29% as beta-carotene; the other 71% is preformed retinol
+label:equate_complete_adults,vitamin_c_mg,60,Supplement Facts (Target listing),
+label:equate_complete_adults,vitamin_d_ug,25,Supplement Facts (Target listing),
+label:equate_complete_adults,vitamin_e_mg,13.5,Supplement Facts (Target listing),
+label:equate_complete_adults,vitamin_k_ug,25,Supplement Facts (Target listing),
+label:equate_complete_adults,thiamin_mg,1.5,Supplement Facts (Target listing),
+label:equate_complete_adults,riboflavin_mg,1.7,Supplement Facts (Target listing),
+label:equate_complete_adults,niacin_mg,20,Supplement Facts (Target listing),
+label:equate_complete_adults,vitamin_b6_mg,2,Supplement Facts (Target listing),
+label:equate_complete_adults,folate_dfe_ug,667,Supplement Facts (Target listing),
+label:equate_complete_adults,folic_acid_ug,400,Supplement Facts (Target listing),
+label:equate_complete_adults,vitamin_b12_ug,6,Supplement Facts (Target listing),
+label:equate_complete_adults,pantothenic_acid_mg,10,Supplement Facts (Target listing),
+label:equate_complete_adults,calcium_mg,200,Supplement Facts (Target listing),
+label:equate_complete_adults,iron_mg,18,Supplement Facts (Target listing),
+label:equate_complete_adults,phosphorus_mg,20,Supplement Facts (Target listing),
+label:equate_complete_adults,iodine_ug,150,Supplement Facts (Target listing),
+label:equate_complete_adults,magnesium_mg,50,Supplement Facts (Target listing),
+label:equate_complete_adults,magnesium_supplement_mg,50,Supplement Facts (Target listing),Counts toward the supplement-only magnesium limit
+label:equate_complete_adults,zinc_mg,11,Supplement Facts (Target listing),
+label:equate_complete_adults,selenium_ug,55,Supplement Facts (Target listing),
+label:equate_complete_adults,copper_mg,0.5,Supplement Facts (Target listing),
+label:equate_complete_adults,manganese_mg,2.3,Supplement Facts (Target listing),
+label:equate_complete_adults,potassium_mg,80,Supplement Facts (Target listing),
+usda_sr28:02047,iodine_ug,5200,"NIH ODS iodine fact sheet (USDA/FDA/ODS iodine database, 2024)",78 ug per 1/4 tsp of iodized salt; 1/4 tsp = 1.5 g (USDA weight table: 1 tsp = 6 g)
+usda_sr28:01077,iodine_ug,34.4,"NIH ODS iodine fact sheet (USDA/FDA/ODS iodine database, 2024)",84 ug per cup of nonfat milk / 244 g per cup; assumed the same for whole milk
+usda_sr28:01092,iodine_ug,365,"NIH ODS iodine fact sheet (USDA/FDA/ODS iodine database, 2024)",Estimate: 84 ug per cup of milk; about 23 g of powder makes 1 cup
+usda_sr28:01123,iodine_ug,62,"NIH ODS iodine fact sheet (USDA/FDA/ODS iodine database, 2024)",31 ug per large egg (50 g edible)

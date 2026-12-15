@@ -1,0 +1,43 @@
+component,unit,min,min_scales_with,max,max_scales_with,why,source
+energy_kcal,kcal,1.0,energy_kcal,1.05,energy_kcal,At least the full energy need (the optimizer always goes to the cheap edge) and at most 5% more,Profile energy need
+protein_g,g,0.8,body_weight_kg,0.0875,energy_kcal,Min = protein RDA 0.8 g/kg. Max = 35% of energy (0.35/4 g per kcal); far more than this can cause 'rabbit starvation',NASEM DRI (protein RDA; AMDR upper end)
+carbohydrate_g,g,130,,,,RDA (glucose for the brain),NASEM DRI
+fiber_g,g,0.014,energy_kcal,,,AI = 14 g per 1000 kcal,NASEM DRI
+linoleic_acid_g,g,17,,,,Essential omega-6 fat (AI; higher of men/women),NASEM DRI
+alpha_linolenic_acid_g,g,1.6,,,,Essential omega-3 fat (AI; higher of men/women),NASEM DRI
+histidine_mg,mg,14,body_weight_kg,,,Indispensable amino acid RDA (mg per kg),NASEM DRI (2005)
+isoleucine_mg,mg,19,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+leucine_mg,mg,42,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+lysine_mg,mg,38,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+methionine_cysteine_mg,mg,19,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+phenylalanine_tyrosine_mg,mg,33,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+threonine_mg,mg,20,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+tryptophan_mg,mg,5,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+valine_mg,mg,24,body_weight_kg,,,Indispensable amino acid RDA,NASEM DRI (2005)
+vitamin_a_rae_ug,ug,900,,,,RDA (higher of men/women),NASEM DRI
+retinol_ug,ug,,,3000,,UL applies to preformed vitamin A only,NASEM DRI
+vitamin_c_mg,mg,90,,2000,,RDA (higher of men/women); UL,NASEM DRI
+vitamin_d_ug,ug,15,,100,,RDA; UL,NASEM DRI
+vitamin_e_mg,mg,15,,1000,,RDA; UL (applied to all vitamin E to be safe),NASEM DRI
+vitamin_k_ug,ug,120,,,,AI (higher of men/women),NASEM DRI
+thiamin_mg,mg,1.2,,,,RDA (higher of men/women),NASEM DRI
+riboflavin_mg,mg,1.3,,,,RDA (higher of men/women),NASEM DRI
+niacin_mg,mg,16,,,,RDA (higher of men/women); UL skipped because it covers supplements only and the multivitamin is capped at 1 tablet,NASEM DRI
+vitamin_b6_mg,mg,1.3,,100,,RDA; UL,NASEM DRI
+folate_dfe_ug,ug,400,,,,RDA,NASEM DRI
+folic_acid_ug,ug,,,1000,,UL applies to synthetic folic acid only,NASEM DRI
+vitamin_b12_ug,ug,2.4,,,,RDA,NASEM DRI
+pantothenic_acid_mg,mg,5,,,,AI,NASEM DRI
+choline_mg,mg,550,,3500,,AI (higher of men/women); UL,NASEM DRI
+calcium_mg,mg,1000,,2500,,RDA; UL,NASEM DRI
+copper_mg,mg,0.9,,10,,RDA; UL,NASEM DRI
+iodine_ug,ug,150,,1100,,RDA; UL,NASEM DRI
+iron_mg,mg,18,,45,,RDA (higher of men/women: women need 18); UL,NASEM DRI
+magnesium_mg,mg,420,,,,RDA (higher of men/women),NASEM DRI
+magnesium_supplement_mg,mg,,,350,,UL applies to supplements only,NASEM DRI
+manganese_mg,mg,2.3,,11,,AI (higher of men/women); UL,NASEM DRI
+phosphorus_mg,mg,700,,4000,,RDA; UL,NASEM DRI
+potassium_mg,mg,3400,,,,AI (higher of men/women),NASEM DRI (2019)
+selenium_ug,ug,55,,400,,RDA; UL,NASEM DRI
+sodium_mg,mg,1500,,2300,,AI; chronic disease risk reduction intake,NASEM DRI (2019)
+zinc_mg,mg,11,,40,,RDA (higher of men/women); UL,NASEM DRI

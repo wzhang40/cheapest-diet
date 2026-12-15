@@ -1,0 +1,9 @@
+food_id,name,unit,units_per_day,eat_g_per_day,buy_g_per_day,cost_per_day,of_which_purchase,of_which_fuel,of_which_time,price_source,price_date
+milk_powder_nonfat,"Milk powder, nonfat, vitamins A and D added (mixed with water)",100 g,1.49059,149.059,149.059,1.61596,1.61596,0,0,Walmart.com (Great Value 64 oz),2026-12
+salmon_canned,"Pink salmon, canned, with bones and liquid",100 g,1.61775,161.775,161.775,1.33845,1.33845,0,0,Walmart.com (Great Value Alaskan 14.75 oz),2026-12
+oats_rolled,"Rolled oats, soaked in water (not cooked)",100 g,1.24806,124.806,124.806,0.438137,0.438137,0,0,Walmart.com (Great Value 42 oz),2026-12
+cabbage,"Cabbage, green, raw",100 g,1.59702,159.702,199.627,0.343274,0.343274,0,0,Walmart.com (price per lb),2026-12
+peanut_butter,"Peanut butter, smooth",100 g,0.959088,95.9088,95.9088,0.336611,0.336611,0,0,Walmart.com (Great Value 40 oz),2026-12
+beans_pinto_canned,"Pinto beans, canned, with liquid",100 g,1.43622,143.622,143.622,0.281098,0.281098,0,0,Walmart.com (Great Value 15.5 oz),2026-12
+oil_soybean,Vegetable (soybean) oil,100 g,0.173567,17.3567,17.3567,0.0474089,0.0474089,0,0,Walmart.com (Great Value 48 fl oz),2026-12
+multivitamin,"Multivitamin/multimineral tablet (Equate Complete, Adults)",tablet,0.369943,,,0.0181642,0.0181642,0,0,Walmart.com (200 count),2026-12

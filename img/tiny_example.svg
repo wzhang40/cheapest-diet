@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="720" height="540" fill="#ffffff"/>
+<polygon fill="#e6f0fc" points="70.0,50.0 70.0,149.5 309.4,413.1 502.1,480.0 700.0,480.0 700.0,50.0"/>
+<line x1="70.0" y1="480.0" x2="70.0" y2="50.0" stroke="#e7e7e7"/>
+<text x="70.0" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">0</text>
+<line x1="124.8" y1="480.0" x2="124.8" y2="50.0" stroke="#e7e7e7"/>
+<text x="124.8" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">1</text>
+<line x1="179.6" y1="480.0" x2="179.6" y2="50.0" stroke="#e7e7e7"/>
+<text x="179.6" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">2</text>
+<line x1="234.3" y1="480.0" x2="234.3" y2="50.0" stroke="#e7e7e7"/>
+<text x="234.3" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">3</text>
+<line x1="289.1" y1="480.0" x2="289.1" y2="50.0" stroke="#e7e7e7"/>
+<text x="289.1" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">4</text>
+<line x1="343.9" y1="480.0" x2="343.9" y2="50.0" stroke="#e7e7e7"/>
+<text x="343.9" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">5</text>
+<line x1="398.7" y1="480.0" x2="398.7" y2="50.0" stroke="#e7e7e7"/>
+<text x="398.7" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">6</text>
+<line x1="453.5" y1="480.0" x2="453.5" y2="50.0" stroke="#e7e7e7"/>
+<text x="453.5" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">7</text>
+<line x1="508.3" y1="480.0" x2="508.3" y2="50.0" stroke="#e7e7e7"/>
+<text x="508.3" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">8</text>
+<line x1="563.0" y1="480.0" x2="563.0" y2="50.0" stroke="#e7e7e7"/>
+<text x="563.0" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">9</text>
+<line x1="617.8" y1="480.0" x2="617.8" y2="50.0" stroke="#e7e7e7"/>
+<text x="617.8" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">10</text>
+<line x1="672.6" y1="480.0" x2="672.6" y2="50.0" stroke="#e7e7e7"/>
+<text x="672.6" y="500.0" fill="#5c5c5c" font-size="12" text-anchor="middle" font-weight="normal">11</text>
+<line x1="70.0" y1="480.0" x2="700.0" y2="480.0" stroke="#e7e7e7"/>
+<text x="60.0" y="484.0" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="422.7" x2="700.0" y2="422.7" stroke="#e7e7e7"/>
+<text x="60.0" y="426.7" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">1</text>
+<line x1="70.0" y1="365.3" x2="700.0" y2="365.3" stroke="#e7e7e7"/>
+<text x="60.0" y="369.3" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">2</text>
+<line x1="70.0" y1="308.0" x2="700.0" y2="308.0" stroke="#e7e7e7"/>
+<text x="60.0" y="312.0" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">3</text>
+<line x1="70.0" y1="250.7" x2="700.0" y2="250.7" stroke="#e7e7e7"/>
+<text x="60.0" y="254.7" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">4</text>
+<line x1="70.0" y1="193.3" x2="700.0" y2="193.3" stroke="#e7e7e7"/>
+<text x="60.0" y="197.3" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">5</text>
+<line x1="70.0" y1="136.0" x2="700.0" y2="136.0" stroke="#e7e7e7"/>
+<text x="60.0" y="140.0" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">6</text>
+<line x1="70.0" y1="78.7" x2="700.0" y2="78.7" stroke="#e7e7e7"/>
+<text x="60.0" y="82.7" fill="#5c5c5c" font-size="12" text-anchor="end" font-weight="normal">7</text>
+<line x1="70.0" y1="480.0" x2="700.0" y2="480.0" stroke="#b3b3b3"/>
+<line x1="70.0" y1="480.0" x2="70.0" y2="50.0" stroke="#b3b3b3"/>
+<clipPath id="plot"><rect x="70.0" y="50.0" width="630.0" height="430.0"/></clipPath>
+<line x1="70.0" y1="149.5" x2="700.0" y2="843.1" stroke="#257de0" stroke-width="2" clip-path="url(#plot)"/>
+<line x1="70.0" y1="330.0" x2="700.0" y2="548.7" stroke="#f47230" stroke-width="2" stroke-dasharray="8 4" clip-path="url(#plot)"/>
+<line x1="70.0" y1="239.1" x2="700.0" y2="697.0" stroke="#5c5c5c" stroke-width="2" stroke-dasharray="2 4" clip-path="url(#plot)"/>
+<text x="211.1" y="285.5" fill="#191919" font-size="13" text-anchor="start" font-weight="normal" transform="rotate(47.75 211.1 285.5)">energy = 2,000 kcal</text>
+<text x="380.7" y="425.2" fill="#191919" font-size="13" text-anchor="start" font-weight="normal" transform="rotate(19.15 380.7 425.2)">protein = 56 g</text>
+<text x="74.3" y="262.0" fill="#191919" font-size="13" text-anchor="start" font-weight="normal" transform="rotate(36.01 74.3 262.0)">cost = $1.51 on this line</text>
+<text x="530.2" y="136.0" fill="#5c5c5c" font-size="13" text-anchor="middle" font-weight="normal">Every point in the shaded area</text>
+<text x="530.2" y="153.0" fill="#5c5c5c" font-size="13" text-anchor="middle" font-weight="normal">meets both minimums</text>
+<circle cx="70.0" cy="149.5" r="5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="82.0" y="143.5" fill="#191919" font-size="13" text-anchor="start" font-weight="normal">A: 0 g rice + 576 g beans = $2.07</text>
+<circle cx="502.1" cy="480.0" r="5" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="512.1" y="470.0" fill="#191919" font-size="13" text-anchor="start" font-weight="normal">B: 789 g rice + 0 g beans = $1.97</text>
+<circle cx="309.4" cy="413.1" r="6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<text x="321.4" y="405.1" fill="#191919" font-size="13" text-anchor="start" font-weight="bold">C: 437 g rice + 117 g beans = $1.51  (cheapest)</text>
+<text x="70.0" y="28.0" fill="#191919" font-size="15" text-anchor="start" font-weight="normal">Cheapest way to get 2,000 kcal and 56 g of protein from rice and beans</text>
+<text x="385.0" y="522.0" fill="#5c5c5c" font-size="13" text-anchor="middle" font-weight="normal">Rice per day (units of 100 g)</text>
+<text x="18.0" y="265.0" fill="#5c5c5c" font-size="13" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 18.0 265.0)">Beans per day (units of 100 g)</text>
+</svg>

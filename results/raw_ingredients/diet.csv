@@ -1,0 +1,10 @@
+food_id,name,unit,units_per_day,eat_g_per_day,buy_g_per_day,cost_per_day,of_which_purchase,of_which_fuel,of_which_time,price_source,price_date
+peanut_butter,"Peanut butter, smooth",100 g,1.65312,165.312,165.312,0.580194,0.580194,0,0,Walmart.com (Great Value 40 oz),2026-12
+milk_powder_nonfat,"Milk powder, nonfat, instant, vitamins A and D added",100 g,0.446636,44.6636,44.6636,0.50039,0.4842,0,0.0161905,Walmart.com (Great Value 64 oz),2026-12
+eggs,"Eggs, large",100 g,0.839717,83.9717,95.4223,0.412078,0.321945,0.00895978,0.0811726,BLS average price (U.S. city average),2026-11
+beans_pinto_dry,"Beans, dried (pinto)",100 g,0.642818,64.2818,64.2818,0.409158,0.228869,0.0249413,0.155348,BLS average price (U.S. city average),2026-11
+lentils_dry,"Lentils, dried",100 g,0.786041,78.6041,78.6041,0.351084,0.243905,0.0121993,0.0949799,Walmart.com (Great Value 4 lb),2026-12
+cabbage,"Cabbage, green, raw",100 g,0.544041,54.4041,68.0051,0.149809,0.11694,0,0.0328692,Walmart.com (price per lb),2026-12
+oil_soybean,Vegetable (soybean) oil,100 g,0.246738,24.6738,24.6738,0.067395,0.067395,0,0,Walmart.com (Great Value 48 fl oz),2026-12
+multivitamin,"Multivitamin/multimineral tablet (Equate Complete, Adults)",tablet,1,,,0.0491,0.0491,0,0,Walmart.com (200 count),2026-12
+salt_iodized,"Salt, table, iodized",100 g,0.0105554,1.05554,1.05554,0.0013461,0.0013461,0,0,Walmart.com (Great Value 26 oz),2026-12

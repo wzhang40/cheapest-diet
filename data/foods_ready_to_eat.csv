@@ -1,0 +1,29 @@
+food_id,name,category,nutrients_from,unit,price_usd,package_size,package_unit,edible_fraction,cook_kwh_per_kg,active_min_per_kg,min_units,max_units,price_source,price_date,notes
+bread_white,"Bread, white, enriched, sliced",packaged,usda_sr28:18069,100 g,1.875,453.6,g,1.00,0,0,,,BLS average price (U.S. city average),2026-11,
+tortillas_flour,"Flour tortillas, shelf stable",packaged,usda_sr28:18970,100 g,1.98,453.6,g,1.00,0,0,,,Walmart.com (Great Value 16 oz),2026-12,Eaten without warming
+crackers_saltine,"Saltine crackers",packaged,usda_sr28:18228,100 g,1.88,453.6,g,1.00,0,0,,,Walmart.com (Great Value 16 oz),2026-12,
+cereal_toasted_oats,"Toasted oat cereal, fortified",packaged,usda_sr28:08013,100 g,2.47,510.3,g,1.00,0,0,,,Walmart.com (Great Value Toasted O's 18 oz),2026-12,Nutrients: USDA entry for the leading brand (Cheerios) as a stand-in
+oats_rolled,"Rolled oats, soaked in water (not cooked)",packaged,usda_sr28:08120,100 g,4.18,1190.7,g,1.00,0,0,,,Walmart.com (Great Value 42 oz),2026-12,Rolled oats are steamed when made and can be eaten soaked
+beans_pinto_canned,"Pinto beans, canned, with liquid",packaged,usda_sr28:16044,100 g,0.86,439.4,g,1.00,0,0,,,Walmart.com (Great Value 15.5 oz),2026-12,Canned beans are cooked in the can
+tuna_canned,"Light tuna in water, canned, drained",packaged,usda_sr28:15121,100 g,0.96,141.7,g,0.89,0,0,,,Walmart.com (Great Value 5 oz),2026-12,Drained = 89% of net weight (USDA: 12.5 oz can drains to 315 g)
+sardines_canned,"Sardines in oil, canned, drained, with bones",packaged,usda_sr28:15088,100 g,1.12,106.3,g,0.87,0,0,,,Walmart.com (Great Value 3.75 oz),2026-12,Drained = 87% of net weight (USDA: 3.75 oz can drains to 92 g)
+salmon_canned,"Pink salmon, canned, with bones and liquid",packaged,usda_sr28:15084,100 g,3.46,418.2,g,1.00,0,0,,,Walmart.com (Great Value Alaskan 14.75 oz),2026-12,Soft bones are eaten (calcium)
+chicken_canned,"Chicken breast, canned, with broth",packaged,usda_sr28:05277,100 g,1.24,141.7,g,1.00,0,0,,,Walmart.com (Great Value 5 oz),2026-12,
+green_beans_canned,"Green beans, canned, with liquid",packaged,usda_sr28:11054,100 g,0.78,411.1,g,1.00,0,0,,,Walmart.com (Great Value 14.5 oz),2026-12,
+corn_canned,"Sweet corn, canned, with liquid",packaged,usda_sr28:11170,100 g,0.76,425.2,g,1.00,0,0,,,Walmart.com (Great Value 15 oz),2026-12,
+spinach_canned,"Spinach, canned, with liquid",packaged,usda_sr28:11459,100 g,1.32,382.7,g,1.00,0,0,,,Walmart.com (Great Value 13.5 oz),2026-12,
+tomatoes_canned,"Tomatoes, canned, diced, in juice",packaged,usda_sr28:11531,100 g,0.96,411.1,g,1.00,0,0,,,Walmart.com (Great Value 14.5 oz),2026-12,
+peanut_butter,"Peanut butter, smooth",packaged,usda_sr28:16098,100 g,3.98,1134.0,g,1.00,0,0,,,Walmart.com (Great Value 40 oz),2026-12,
+peanuts_roasted,"Peanuts, dry roasted, salted",packaged,usda_sr28:16090,100 g,2.58,453.6,g,1.00,0,0,,,Walmart.com (Great Value 16 oz),2026-12,
+raisins,"Raisins",packaged,usda_sr28:09298,100 g,4.38,567.0,g,1.00,0,0,,,Walmart.com (Great Value 20 oz),2026-12,
+milk_powder_nonfat,"Milk powder, nonfat, vitamins A and D added (mixed with water)",packaged,usda_sr28:01092,100 g,19.67,1814.4,g,1.00,0,0,,,Walmart.com (Great Value 64 oz),2026-12,Mixed with room-temperature water
+bananas,"Bananas",fresh,usda_sr28:09040,100 g,0.645,453.6,g,0.64,0,0,,,BLS average price (U.S. city average),2026-11,Skin = 36% (USDA refuse)
+apples,"Apples",fresh,usda_sr28:09003,100 g,2.38,1360.8,g,0.90,0,0,,,Walmart.com (Gala 3 lb bag),2026-12,Core and stem = 10% (USDA refuse)
+oranges,"Oranges, navel",fresh,usda_sr28:09202,100 g,3.76,1814.4,g,0.68,0,0,,,Walmart.com (4 lb bag),2026-12,Peel = 32% (USDA refuse)
+carrots,"Carrots, raw",fresh,usda_sr28:11124,100 g,2.08,907.2,g,0.89,0,0,,,Walmart.com (2 lb bag),2026-12,
+cabbage,"Cabbage, green, raw",fresh,usda_sr28:11109,100 g,0.78,453.6,g,0.80,0,0,,,Walmart.com (price per lb),2026-12,
+tomatoes_fresh,"Tomatoes, raw",fresh,usda_sr28:11529,100 g,2.532,453.6,g,0.91,0,0,,,BLS average price (U.S. city average),2026-11,
+oil_soybean,"Vegetable (soybean) oil",packaged,usda_sr28:04044,100 g,3.57,1307,g,1.00,0,0,,,Walmart.com (Great Value 48 fl oz),2026-12,
+sugar_white,"Sugar, white",packaged,usda_sr28:19335,100 g,0.933,453.6,g,1.00,0,0,,,BLS average price (U.S. city average),2026-11,
+salt_iodized,"Salt, iodized",packaged,usda_sr28:02047,100 g,0.94,737.1,g,1.00,0,0,,,Walmart.com (Great Value 26 oz),2026-12,
+multivitamin,"Multivitamin/multimineral tablet (Equate Complete, Adults)",supplement,label:equate_complete_adults,tablet,9.82,200,tablet,1.00,0,0,,1,Walmart.com (200 count),2026-12,Label says 1 tablet a day

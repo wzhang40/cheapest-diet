@@ -1,0 +1,17 @@
+{
+  "name": "Ready-to-eat store foods, water only",
+  "description": "Foods sold ready to eat, including multi-ingredient packaged foods, for someone with only filtered room-temperature water: no stove, no hot water and no refrigerator. No fuel or labor cost.",
+  "foods": "../data/foods_ready_to_eat.csv",
+  "profile": "../data/profiles/reference_adult.json",
+  "limit_rules": "../data/limit_rules.csv",
+  "nutrient_map": "../data/nutrient_map.csv",
+  "usda_extract": "../data/usda_sr28_extract.csv",
+  "label_nutrients": "../data/label_nutrients.csv",
+  "derived_components": "../data/derived_components.csv",
+  "electricity_usd_per_kwh": 0,
+  "time_value_usd_per_hour": 0,
+  "notes": [
+    "Only foods that are safe to eat without cooking and keep at room temperature until eaten. An opened can should be eaten within 2 hours.",
+    "Prices: BLS U.S. city average, November 2026, or Walmart.com, December 2026 (see the foods file)."
+  ]
+}

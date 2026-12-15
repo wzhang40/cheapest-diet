@@ -1,0 +1,28 @@
+food_id,name,category,nutrients_from,unit,price_usd,package_size,package_unit,edible_fraction,cook_kwh_per_kg,active_min_per_kg,min_units,max_units,price_source,price_date,notes
+flour_white,"Wheat flour, white, all-purpose, enriched",ingredient,usda_sr28:20081,100 g,0.525,453.6,g,1.00,0.8,60,,,BLS average price (U.S. city average),2026-11,Cooked as skillet flatbread
+flour_whole_wheat,"Wheat flour, whole grain",ingredient,usda_sr28:20080,100 g,6.12,2268,g,1.00,0.8,60,,,Walmart.com (Gold Medal 5 lb),2026-12,Cooked as skillet flatbread
+rice_white,"Rice, white, long grain, enriched, uncooked",ingredient,usda_sr28:20044,100 g,1.115,453.6,g,1.00,0.6,10,,,BLS average price (U.S. city average),2026-11,Boiled
+pasta_dry,"Spaghetti/macaroni, dry, enriched",ingredient,usda_sr28:20120,100 g,1.398,453.6,g,1.00,1.3,10,,,BLS average price (U.S. city average),2026-11,Boiled in plenty of water
+oats_rolled,"Oats, rolled, dry",ingredient,usda_sr28:08120,100 g,4.18,1190.7,g,1.00,0.35,10,,,Walmart.com (Great Value 42 oz),2026-12,Boiled as porridge
+beans_pinto_dry,"Beans, dried (pinto)",ingredient,usda_sr28:16042,100 g,1.615,453.6,g,1.00,2.0,20,,,BLS average price (U.S. city average),2026-11,Soaked then simmered about 90 min
+lentils_dry,"Lentils, dried",ingredient,usda_sr28:16069,100 g,5.63,1814.4,g,1.00,0.8,10,,,Walmart.com (Great Value 4 lb),2026-12,Simmered about 25 min
+peanut_butter,"Peanut butter, smooth",ingredient,usda_sr28:16098,100 g,3.98,1134.0,g,1.00,0,0,,,Walmart.com (Great Value 40 oz),2026-12,Eaten as is
+oil_soybean,"Vegetable (soybean) oil",ingredient,usda_sr28:04044,100 g,3.57,1307,g,1.00,0,0,,,Walmart.com (Great Value 48 fl oz),2026-12,48 fl oz x 0.921 g/mL (USDA weight table)
+sugar_white,"Sugar, white, granulated",ingredient,usda_sr28:19335,100 g,0.933,453.6,g,1.00,0,0,,,BLS average price (U.S. city average),2026-11,
+salt_iodized,"Salt, table, iodized",ingredient,usda_sr28:02047,100 g,0.94,737.1,g,1.00,0,0,,,Walmart.com (Great Value 26 oz),2026-12,Iodine value from label_nutrients.csv
+milk_whole,"Milk, whole, vitamin D added",ingredient,usda_sr28:01077,100 g,4.187,3904,g,1.00,0,0,,,BLS average price (U.S. city average),2026-11,1 gallon = 3785 mL x 1.031 g/mL
+milk_powder_nonfat,"Milk powder, nonfat, instant, vitamins A and D added",ingredient,usda_sr28:01092,100 g,19.67,1814.4,g,1.00,0,3,,,Walmart.com (Great Value 64 oz),2026-12,Mixed with water
+eggs,"Eggs, large",ingredient,usda_sr28:01123,100 g,2.301,682,g,0.88,0.55,8,,,BLS average price (U.S. city average),2026-11,12 eggs x 56.8 g in shell; shell = 12% (USDA refuse)
+cheese_cheddar,"Cheese, cheddar",ingredient,usda_sr28:01009,100 g,5.783,453.6,g,1.00,0,2,,,BLS average price (U.S. city average),2026-11,
+chicken_whole,"Chicken, whole, raw",ingredient,usda_sr28:05006,100 g,2.014,453.6,g,0.68,0.7,15,,,BLS average price (U.S. city average),2026-11,Simmered; bone = 32% (USDA refuse)
+chicken_legs,"Chicken legs, bone-in, raw",ingredient,usda_sr28:05075,100 g,1.698,453.6,g,0.73,0.7,10,,,BLS average price (U.S. city average),2026-11,Simmered; bone = 27% (USDA refuse)
+beef_ground,"Beef, ground, 80% lean, raw",ingredient,usda_sr28:23572,100 g,6.761,453.6,g,1.00,0.6,20,,,BLS average price (U.S. city average),2026-11,Pan-cooked
+potatoes,"Potatoes, white, raw",ingredient,usda_sr28:11352,100 g,0.957,453.6,g,0.75,0.5,10,,,BLS average price (U.S. city average),2026-11,Boiled; parings and trimmings = 25% (USDA refuse)
+cabbage,"Cabbage, green, raw",ingredient,usda_sr28:11109,100 g,0.78,453.6,g,0.80,0,5,,,Walmart.com (price per lb),2026-12,Can be eaten raw; outer leaves and core = 20%
+carrots,"Carrots, raw",ingredient,usda_sr28:11124,100 g,2.08,907.2,g,0.89,0,10,,,Walmart.com (2 lb bag),2026-12,Can be eaten raw; tops and scrapings = 11%
+onions,"Onions, yellow, raw",ingredient,usda_sr28:11282,100 g,2.84,1360.8,g,0.90,0,10,,,Walmart.com (3 lb bag),2026-12,Can be eaten raw
+tomatoes,"Tomatoes, red, raw",ingredient,usda_sr28:11529,100 g,2.532,453.6,g,0.91,0,5,,,BLS average price (U.S. city average),2026-11,
+lettuce_romaine,"Lettuce, romaine, raw",ingredient,usda_sr28:11251,100 g,3.750,453.6,g,0.94,0,5,,,BLS average price (U.S. city average),2026-11,
+bananas,"Bananas, raw",ingredient,usda_sr28:09040,100 g,0.645,453.6,g,0.64,0,0,,,BLS average price (U.S. city average),2026-11,Skin = 36% (USDA refuse)
+strawberries,"Strawberries, raw",ingredient,usda_sr28:09316,100 g,3.526,340.2,g,0.94,0,5,,,BLS average price (U.S. city average),2026-11,12 oz package
+multivitamin,"Multivitamin/multimineral tablet (Equate Complete, Adults)",supplement,label:equate_complete_adults,tablet,9.82,200,tablet,1.00,0,0,,1,Walmart.com (200 count),2026-12,Label says 1 tablet a day; max_units = 1

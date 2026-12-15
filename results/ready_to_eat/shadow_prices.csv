@@ -1,0 +1,9 @@
+rule,name,bound,unit,extra_cost_per_unit_stricter
+min,choline_mg,550,mg,0.0125841
+max,calcium_mg,2500,mg,0.00057347
+max,energy_kcal,2100,kcal,0.000650608
+max,sodium_mg,2300,mg,0.000191027
+min,fiber_g,28,g,0.0105353
+min,vitamin_c_mg,90,mg,0.00263534
+min,alpha_linolenic_acid_g,1.6,g,0.124576
+min,iron_mg,18,mg,0.000315204
