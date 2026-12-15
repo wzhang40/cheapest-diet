@@ -24,7 +24,7 @@ milk powder and canned salmon take two thirds of the cost.
 
 ## Run it
 
-Python 3.10 or newer, standard library only, no network.
+Python 3.10 or newer (tested on 3.10 to 3.13), standard library only, no network.
 
 ```bash
 python3 run.py solve scenarios/ready_to_eat.json --out my_results
@@ -119,6 +119,7 @@ tablet. Prices are a snapshot from November and December 2026.
 | Nutrient totals and costs are right | Tested automatically: recomputed from the raw data files without the tool's code |
 | Bad input is refused, never run | Tested automatically: broken copies of every kind of file |
 | `results/`, `index.html`, the tutorial figure and the costs quoted in README.md and TUTORIAL.md match the code | Tested automatically: regenerated and compared |
+| Works on Linux, macOS and Windows, Python 3.10 to 3.13 | Tested automatically in CI (3.10 and 3.13 on each system); 3.11 and 3.12 by hand on Linux (2026-12-15) |
 | The web page has a strict security policy and no script | Tested automatically: `node tests/page-check.mjs index.html` |
 | The nutrient data and prices are right | Only as good as the sources (DATA_SOURCES.md); store prices vary |
 

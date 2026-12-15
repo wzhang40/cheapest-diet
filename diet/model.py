@@ -18,6 +18,8 @@ works.
 """
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass, field
 
 from .simplex import solve_lp
@@ -87,14 +89,14 @@ def solve_diet(foods: list[Food], limits: list[Limit]) -> DietSolution:
     if result.status != "optimal":
         return DietSolution(result.status, rules=rules, pivots=result.pivots)
     amounts = {f.id: (x if x > 1e-12 else 0.0) for f, x in zip(foods, result.x)}
-    totals = {lim.component: sum(f.amounts.get(lim.component, 0.0) * amounts[f.id] for f in foods)
+    totals = {lim.component: math.fsum(f.amounts.get(lim.component, 0.0) * amounts[f.id] for f in foods)
               for lim in limits}
     # Reduced cost = cost minus the worth of the food at the shadow prices.
     reduced = {}
     for j, f in enumerate(foods):
-        worth = sum(y * r.coefs[j] for y, r in zip(result.duals, rules))
+        worth = math.fsum(y * r.coefs[j] for y, r in zip(result.duals, rules))
         reduced[f.id] = f.cost - worth
-    total = sum(f.cost * amounts[f.id] for f in foods)
+    total = math.fsum(f.cost * amounts[f.id] for f in foods)
     return DietSolution("optimal", total, amounts, totals, rules, result.duals, reduced, result.pivots)
 
 
@@ -112,7 +114,7 @@ def verify_certificate(foods: list[Food], solution: DietSolution, tol: float = 1
     if any(v < -tol for v in x):
         problems.append("a food amount is negative")
     for r in solution.rules:
-        lhs = sum(a * v for a, v in zip(r.coefs, x))
+        lhs = math.fsum(a * v for a, v in zip(r.coefs, x))
         if lhs < r.rhs - tol * max(1.0, abs(r.rhs)):
             problems.append(f"{r.kind} rule for {r.name} is not met")
     if any(y < -tol for y in solution.shadow_prices):
@@ -120,7 +122,7 @@ def verify_certificate(foods: list[Food], solution: DietSolution, tol: float = 1
     for f in foods:
         if solution.reduced_costs[f.id] < -tol * max(1.0, f.cost):
             problems.append(f"food {f.id} is under-priced at the shadow prices")
-    worth_of_bounds = sum(y * r.rhs for y, r in zip(solution.shadow_prices, solution.rules))
+    worth_of_bounds = math.fsum(y * r.rhs for y, r in zip(solution.shadow_prices, solution.rules))
     if abs(worth_of_bounds - solution.cost) > tol * max(1.0, abs(solution.cost)):
         problems.append(f"cost {solution.cost:.9f} differs from the bound {worth_of_bounds:.9f}")
     return problems

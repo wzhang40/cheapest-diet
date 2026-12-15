@@ -334,7 +334,7 @@ def build_food_table(scenario: Scenario) -> FoodTable:
                     continue
                 nums, factor = usda_numbers[comp]
                 parts = [usda.get((ndb, n)) for n in nums]
-                values[comp] = None if any(p is None for p in parts) else sum(parts) * factor
+                values[comp] = None if any(p is None for p in parts) else math.fsum(parts) * factor
             if unit != "100 g":
                 raise InputError(f"{w}: USDA values are per 100 g, so unit must be '100 g'")
         else:
@@ -369,7 +369,7 @@ def build_food_table(scenario: Scenario) -> FoodTable:
                 if name not in units:
                     raise InputError(f"{row['_where']}: unknown component '{name}'")
             for food in foods:
-                food.amounts[comp] = sum(c * food.amounts[name] for c, name in terms)
+                food.amounts[comp] = math.fsum(c * food.amounts[name] for c, name in terms)
             components.append(comp)
             units[comp] = plain_text(row["unit"], row["_where"], "unit")
     return FoodTable(foods, info, components, units, missing)

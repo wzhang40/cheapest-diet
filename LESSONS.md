@@ -9,6 +9,11 @@ What this project taught, especially surprises and mistakes. Lessons marked **(g
 - **A summarizing web reader can misreport a number (general).** One fetch of the BLS price table said dried beans had no November value; fetching the row again showed 1.615, consistent with the table's own percent changes. Check fetched numbers against something else on the same page.
 - **Verify a data mirror against the publisher's own counts (general).** USDA's servers were unreachable; a GitHub copy of SR28 matched USDA's documented counts exactly (8,789 foods, 150 nutrients, 679,045 rows), which made it usable.
 
+## Portability
+
+- **Python 3.12 changed how `sum()` adds floats (general).** It now compensates for rounding, so the same program printed 7.2e-16 on 3.11 and 6.9e-16 on 3.12, and committed results stopped matching. `math.fsum` is exactly rounded on every version.
+- **Test on the oldest version you claim (general).** Formatting a `Fraction` with `,` works only from Python 3.13. The Linux and macOS runners happened to have 3.13 or newer and passed; only the Windows runner (3.12) caught it. CI now runs 3.10 and 3.13 on three systems.
+
 ## The model
 
 - **A strange answer can mean a missing food, not a strange world.** The first ready-to-eat run chose 1.37 kg of raw cabbage a day for its choline. Adding two common canned foods (salmon, chicken) cut the cost from $5.98 to $4.42 and the cabbage to 160 g.

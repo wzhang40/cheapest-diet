@@ -27,6 +27,8 @@ Standard library only; plain floating-point arithmetic with fixed tolerances.
 """
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass, field
 
 EPS = 1e-9            # numbers smaller than this (in scaled rows) count as zero
@@ -180,5 +182,5 @@ def solve_lp(c: list[float], rows: list[list[float]], rhs: list[float]) -> LPRes
     duals = [0.0] * m
     for i in active:
         duals[i] = max(0.0, objective[n + i]) / scale[i]
-    value = sum(ci * xi for ci, xi in zip(c, x))
+    value = math.fsum(ci * xi for ci, xi in zip(c, x))
     return LPResult("optimal", x, value, duals, total_pivots)

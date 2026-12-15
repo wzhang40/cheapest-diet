@@ -5,6 +5,8 @@ temporary folder next to the target, which is renamed into place at the end.
 """
 from __future__ import annotations
 
+import math
+
 import csv
 import io
 import os
@@ -24,7 +26,7 @@ def num(value: float | None, digits: int = 6) -> str:
     """A number with a fixed number of significant digits, so files compare exactly."""
     if value is None:
         return ""
-    if value == 0:
+    if abs(value) < 1e-12:            # rounding noise, far below the solver's precision
         return "0"
     return f"{value:.{digits}g}"
 
@@ -146,9 +148,9 @@ def summary_markdown(scenario: Scenario, table: FoodTable, infos: list[LimitInfo
                      profile: dict, sol: DietSolution) -> str:
     chosen = [f for f in table.foods if sol.amounts[f.id] > 1e-9]
     chosen.sort(key=lambda f: -f.cost * sol.amounts[f.id])
-    purchase = sum(table.info[f.id].cost_purchase * sol.amounts[f.id] for f in chosen)
-    fuel = sum(table.info[f.id].cost_fuel * sol.amounts[f.id] for f in chosen)
-    time = sum(table.info[f.id].cost_time * sol.amounts[f.id] for f in chosen)
+    purchase = math.fsum(table.info[f.id].cost_purchase * sol.amounts[f.id] for f in chosen)
+    fuel = math.fsum(table.info[f.id].cost_fuel * sol.amounts[f.id] for f in chosen)
+    time = math.fsum(table.info[f.id].cost_time * sol.amounts[f.id] for f in chosen)
     lines = [f"# {scenario.name}", "",
              f"**Cost: {money(sol.cost)} per day** ({money(sol.cost * 7)} per week, "
              f"{money(sol.cost * 365)} per year).", ""]

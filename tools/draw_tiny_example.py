@@ -102,7 +102,7 @@ def draw() -> str:
         px, py = sx(x) + lift * math.sin(rad), sy(y) - lift * math.cos(rad)
         return text(px, py, s, INK, 13, "start", ang)
     out.append(label_on(rice["energy_kcal"], beans["energy_kcal"], limits["energy_kcal"], 2.4, 13,
-                        f"energy = {limits['energy_kcal']:,} kcal"))
+                        f"energy = {float(limits['energy_kcal']):,g} kcal"))
     out.append(label_on(rice["protein_g"], beans["protein_g"], limits["protein_g"], 5.6, 12,
                         f"protein = {limits['protein_g']} g"))
     out.append(label_on(rice["cost"], beans["cost"], price(best), 0.25, -16,
