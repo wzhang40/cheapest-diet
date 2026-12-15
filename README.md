@@ -121,6 +121,7 @@ tablet. Prices are a snapshot from November and December 2026.
 | `results/`, `index.html`, the tutorial figure and the costs quoted in README.md and TUTORIAL.md match the code | Tested automatically: regenerated and compared |
 | Works on Linux, macOS and Windows, Python 3.10 to 3.13 | Tested automatically in CI (3.10 and 3.13 on each system); 3.11 and 3.12 by hand on Linux (2026-12-15) |
 | The web page has a strict security policy and no script | Tested automatically: `node tests/page-check.mjs index.html` |
+| The live page is the committed `index.html` | Tested automatically: after every push to `main`, CI downloads https://wzhang40.github.io/cheapest-diet/ and compares it byte for byte |
 | The nutrient data and prices are right | Only as good as the sources (DATA_SOURCES.md); store prices vary |
 
 ## Licence and credits
