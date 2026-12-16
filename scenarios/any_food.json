@@ -1,0 +1,17 @@
+{
+  "name": "Any food, cooking free",
+  "description": "Every food from both other examples, raw ingredients and ready-to-eat foods alike, in a kitchen with a stove and a refrigerator. Cooking fuel and time are not counted, so only the shelf price matters.",
+  "foods": ["../data/foods_raw_ingredients.csv", "../data/foods_ready_to_eat.csv"],
+  "profile": "../data/profiles/reference_adult.json",
+  "limit_rules": "../data/limit_rules.csv",
+  "nutrient_map": "../data/nutrient_map.csv",
+  "usda_extract": "../data/usda_sr28_extract.csv",
+  "label_nutrients": "../data/label_nutrients.csv",
+  "derived_components": "../data/derived_components.csv",
+  "electricity_usd_per_kwh": 0,
+  "time_value_usd_per_hour": 0,
+  "notes": [
+    "A food that is in both lists (peanut butter, milk powder, oats, cabbage and others) is bought at the same price either way and counts once.",
+    "Prices: BLS U.S. city average, November 2026, or Walmart.com, December 2026 (see the foods files)."
+  ]
+}

@@ -32,6 +32,7 @@ MAX_FILE_BYTES = 5_000_000
 MAX_FOODS = 500
 MAX_COMPONENTS = 200
 MAX_TEXT = 300
+MAX_FOOD_FILES = 10
 
 ID_RE = re.compile(r"^[a-z0-9_]{1,64}$")
 SOURCE_RE = re.compile(r"^(usda_sr28:\d{5}|label:[a-z0-9_]{1,64})$")
@@ -135,7 +136,7 @@ def identifier(text: str, where: str, field_name: str) -> str:
 # ------------------------------------------------------------------ scenario
 SCENARIO_KEYS = {
     "name": str, "description": str, "notes": list,
-    "foods": str, "profile": str, "limit_rules": str,
+    "foods": (str, list), "profile": str, "limit_rules": str,
     "nutrient_map": str, "usda_extract": str, "label_nutrients": str, "derived_components": str,
     "electricity_usd_per_kwh": (int, float), "time_value_usd_per_hour": (int, float),
 }
@@ -150,7 +151,7 @@ class Scenario:
     name: str
     description: str
     notes: list[str]
-    files: dict[str, Path]
+    files: dict              # input files by key; "foods" is a list of files
     electricity_usd_per_kwh: float
     time_value_usd_per_hour: float
 
@@ -169,13 +170,22 @@ def load_scenario(path: Path) -> Scenario:
     notes = data.get("notes", [])
     if not all(isinstance(n, str) for n in notes):
         raise InputError(f"{path}: 'notes' must be a list of text")
-    files = {}
-    for key in ["foods", "profile", "limit_rules", "nutrient_map", "usda_extract",
+    # "foods" is one file or a list of files (a food listed in two of them counts once).
+    food_files = data["foods"] if isinstance(data["foods"], list) else [data["foods"]]
+    if not 1 <= len(food_files) <= MAX_FOOD_FILES or not all(isinstance(n, str) for n in food_files):
+        raise InputError(f"{path}: 'foods' must be a file name or a list of 1 to {MAX_FOOD_FILES} file names")
+
+    def existing(key: str, name: str) -> Path:
+        file = (path.parent / name).resolve()
+        if not file.is_file():
+            raise InputError(f"{path}: '{key}' file {name} not found")
+        return file
+
+    files = {"foods": [existing("foods", name) for name in food_files]}
+    for key in ["profile", "limit_rules", "nutrient_map", "usda_extract",
                 "label_nutrients", "derived_components"]:
         if key in data:
-            files[key] = (path.parent / data[key]).resolve()
-            if not files[key].is_file():
-                raise InputError(f"{path}: '{key}' file {data[key]} not found")
+            files[key] = existing(key, data[key])
     where = str(path)
     return Scenario(
         path=path,
@@ -257,6 +267,14 @@ def unit_cost(price: float, package_size: float, unit: str, edible_fraction: flo
     return purchase, fuel, time
 
 
+def food_info(fid, row, w, unit, edible, purchase, fuel, time) -> FoodInfo:
+    return FoodInfo(fid, plain_text(row["name"], w, "name"),
+                    identifier(row["category"], w, "category"), unit, edible,
+                    purchase, fuel, time,
+                    plain_text(row["price_source"], w, "price_source"),
+                    plain_text(row["price_date"], w, "price_date"))
+
+
 def build_food_table(scenario: Scenario) -> FoodTable:
     f = scenario.files
     nmap = read_csv(f["nutrient_map"], ["component", "unit", "usda_sr28_numbers", "usda_factor", "if_missing"])
@@ -300,11 +318,11 @@ def build_food_table(scenario: Scenario) -> FoodTable:
                 "package_size", "package_unit", "edible_fraction", "cook_kwh_per_kg",
                 "active_min_per_kg", "min_units", "max_units", "price_source", "price_date"]
     foods, info, missing = [], {}, []
-    for row in read_csv(f["foods"], required, max_rows=MAX_FOODS):
+    first_seen: dict[str, tuple] = {}      # food_id -> (file, what is bought)
+    rows = [(file, row) for file in f["foods"] for row in read_csv(file, required, max_rows=MAX_FOODS)]
+    for file, row in rows:
         w = row["_where"]
         fid = identifier(row["food_id"], w, "food_id")
-        if fid in info:
-            raise InputError(f"{w}: food_id {fid} listed twice")
         src = row["nutrients_from"].strip()
         if not SOURCE_RE.match(src):
             raise InputError(f"{w}: nutrients_from must be usda_sr28:NNNNN or label:name")
@@ -322,6 +340,24 @@ def build_food_table(scenario: Scenario) -> FoodTable:
         hi = number(row["max_units"], w, "max_units", blank_ok=True, low=0, high=1e6)
         if lo is not None and hi is not None and lo > hi:
             raise InputError(f"{w}: min_units is above max_units")
+        purchase, fuel, time = unit_cost(price, size, unit, edible, kwh, minutes, scenario)
+
+        # The same food in two files must be the same thing, bought at the same price.
+        # It may be prepared differently (soaked or boiled, say). The cheaper way is kept,
+        # which is what the solver would choose anyway, since the nutrients are the same.
+        bought = (src, unit, price, size, edible, lo, hi)
+        if fid in first_seen:
+            first_file, first_bought = first_seen[fid]
+            if first_file == file:
+                raise InputError(f"{w}: food_id {fid} listed twice")
+            if bought != first_bought:
+                raise InputError(f"{w}: food_id {fid} is also in {first_file.name} with a different "
+                                 "price, package, edible share, min/max or nutrient source")
+            if fuel + time < info[fid].cost_fuel + info[fid].cost_time:
+                next(food for food in foods if food.id == fid).cost = purchase + fuel + time
+                info[fid] = food_info(fid, row, w, unit, edible, purchase, fuel, time)
+            continue
+        first_seen[fid] = (file, bought)
 
         if src.startswith("usda_sr28:"):
             ndb = src.split(":", 1)[1]
@@ -349,15 +385,12 @@ def build_food_table(scenario: Scenario) -> FoodTable:
                 v = 0.0                           # a label lists what is in the product
             amounts[comp] = v
 
-        purchase, fuel, time = unit_cost(price, size, unit, edible, kwh, minutes, scenario)
         foods.append(Food(fid, purchase + fuel + time, amounts, lo, hi))
-        info[fid] = FoodInfo(fid, plain_text(row["name"], w, "name"),
-                             identifier(row["category"], w, "category"), unit, edible,
-                             purchase, fuel, time,
-                             plain_text(row["price_source"], w, "price_source"),
-                             plain_text(row["price_date"], w, "price_date"))
+        info[fid] = food_info(fid, row, w, unit, edible, purchase, fuel, time)
     if not foods:
-        raise InputError(f"{f['foods']}: no foods")
+        raise InputError(f"{f['foods'][0]}: no foods")
+    if len(foods) > MAX_FOODS:
+        raise InputError(f"{scenario.path}: more than {MAX_FOODS} foods in all")
 
     if "derived_components" in f:
         for row in read_csv(f["derived_components"], ["component", "unit", "expression"]):

@@ -12,6 +12,7 @@ import io
 import os
 import shutil
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 from .data import FoodTable, LimitInfo, Scenario
@@ -70,6 +71,96 @@ def write_folder(target: Path, files: dict[str, str], overwrite: bool) -> None:
         raise
 
 
+def short(value: float | None) -> str:
+    """A number for people to read: about 4 significant digits, never in e-notation."""
+    if value is None:
+        return ""
+    if abs(value) < 1e-12:
+        return "0"
+    if abs(value) >= 1e-4:
+        text = f"{value:.4g}"
+        if "e" not in text and abs(float(text)) < 1000:
+            return text
+        return f"{value:,.0f}"          # 999.99996 becomes 1,000, like the other big numbers
+    digits = 3 - math.floor(math.log10(abs(value)))
+    return f"{value:.{digits}f}".rstrip("0")
+
+
+# ------------------------------------------------------------------ the matrix
+@dataclass
+class MatrixRow:
+    """One row of the solution written as A x: a value per food, then the total and the range."""
+    name: str
+    unit: str
+    values: list
+    total: float | None = None
+    min: float | None = None
+    max: float | None = None
+    at_limit: str = ""
+
+
+def matrix_foods(foods: list[Food], sol: DietSolution) -> list[Food]:
+    """Columns in reading order: the foods used, most expensive first, then the rest as listed."""
+    used = sorted((f for f in foods if sol.amounts[f.id] > 1e-9), key=lambda f: -f.cost * sol.amounts[f.id])
+    return used + [f for f in foods if sol.amounts[f.id] <= 1e-9]
+
+
+def solution_matrix(foods: list[Food], limits: list[Limit], sol: DietSolution,
+                    units: dict[str, str] | None = None) -> list[MatrixRow]:
+    """The whole linear program and its answer in one table.
+
+    Row "amount" is the vector x (units of each food per day), with each food's own
+    lower and upper limit below it. Row "cost_usd" holds the price c of one unit of each
+    food, and every other row the amount of one nutrient in one unit of each food (the
+    matrix A). Total is each row times x, added up: the cost c.x and the nutrients A x.
+    """
+    units = units or {}
+    tight = tight_rules(sol)
+    rows = [MatrixRow("amount", "units per day", [sol.amounts[f.id] for f in foods])]
+    if any(f.min_units is not None for f in foods):
+        rows.append(MatrixRow("amount_min", "units per day", [f.min_units for f in foods]))
+    if any(f.max_units is not None for f in foods):
+        rows.append(MatrixRow("amount_max", "units per day", [f.max_units for f in foods]))
+    rows.append(MatrixRow("cost_usd", "USD per unit", [f.cost for f in foods], total=sol.cost))
+    for lim in limits:
+        rows.append(MatrixRow(lim.component, units.get(lim.component, ""),
+                              [f.amounts[lim.component] for f in foods], sol.totals[lim.component],
+                              lim.min, lim.max, tight.get(lim.component, "")))
+    return rows
+
+
+def matrix_csv(foods: list[Food], rows: list[MatrixRow], food_units: dict[str, str] | None = None) -> str:
+    header = ["row", "unit"] + [f.id for f in foods] + ["total", "min", "max", "at_limit"]
+    out = []
+    if food_units:
+        out.append(["unit_of_food", ""] + [food_units[f.id] for f in foods] + ["", "", "", ""])
+    for r in rows:
+        out.append([r.name, r.unit] + [num(v) for v in r.values]
+                   + [num(r.total), num(r.min), num(r.max), r.at_limit])
+    return csv_text(header, out)
+
+
+def matrix_markdown(foods: list[Food], rows: list[MatrixRow], table: FoodTable) -> list[str]:
+    head = ["Row", "Unit"] + [table.info[f.id].name for f in foods] + ["Total", "Min", "Max", "At a limit"]
+    lines = ["| " + " | ".join(h.replace("|", "/") for h in head) + " |",
+             "| " + " | ".join(["---", "---"] + ["--:"] * (len(foods) + 3) + ["---"]) + " |",
+             "| unit_of_food | | " + " | ".join(table.info[f.id].unit for f in foods) + " | | | | |"]
+    for r in rows:
+        cells = [r.name, r.unit] + [short(v) for v in r.values] + [short(r.total), short(r.min), short(r.max), r.at_limit]
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
+
+
+def matrix_text(foods: list[Food], rows: list[MatrixRow]) -> str:
+    """The matrix as plain text with aligned columns, for printing."""
+    grid = [["", "unit"] + [f.id for f in foods] + ["total", "min", "max", "at_limit"]]
+    grid += [[r.name, r.unit] + [short(v) for v in r.values]
+             + [short(r.total), short(r.min), short(r.max), r.at_limit] for r in rows]
+    widths = [max(len(row[i]) for row in grid) for i in range(len(grid[0]))]
+    return "\n".join("  ".join(c.ljust(w) if i < 2 else c.rjust(w) for i, (c, w) in enumerate(zip(row, widths))).rstrip()
+                     for row in grid)
+
+
 # ------------------------------------------------------------------ tables
 def core_tables(table: FoodTable, limits: list[Limit]) -> dict[str, str]:
     """The two tables the core solver reads (run.py core can solve them again)."""
@@ -118,7 +209,10 @@ def scenario_files(scenario: Scenario, table: FoodTable, limits: list[Limit],
           num(max(0.0, sol.reduced_costs[f.id]))] for f in table.foods])
 
     files["missing_values.csv"] = csv_text(["food_id", "component"], [list(m) for m in table.missing])
-    files["summary.md"] = summary_markdown(scenario, table, infos, profile, sol)
+    columns = matrix_foods(table.foods, sol)
+    files["matrix.csv"] = matrix_csv(columns, solution_matrix(columns, limits, sol, table.units),
+                                     {f.id: table.info[f.id].unit for f in table.foods})
+    files["summary.md"] = summary_markdown(scenario, table, limits, infos, profile, sol)
     return files
 
 
@@ -144,8 +238,8 @@ def money(v: float) -> str:
     return f"${v:,.2f}"
 
 
-def summary_markdown(scenario: Scenario, table: FoodTable, infos: list[LimitInfo],
-                     profile: dict, sol: DietSolution) -> str:
+def summary_markdown(scenario: Scenario, table: FoodTable, limits: list[Limit],
+                     infos: list[LimitInfo], profile: dict, sol: DietSolution) -> str:
     chosen = [f for f in table.foods if sol.amounts[f.id] > 1e-9]
     chosen.sort(key=lambda f: -f.cost * sol.amounts[f.id])
     purchase = math.fsum(table.info[f.id].cost_purchase * sol.amounts[f.id] for f in chosen)
@@ -192,4 +286,10 @@ def summary_markdown(scenario: Scenario, table: FoodTable, infos: list[LimitInfo
     if table.missing:
         lines += ["", f"{len(table.missing)} USDA values were missing and count as zero; "
                   "see missing_values.csv."]
+    lines += ["", "## The solution as a matrix", "",
+              "Each food column holds its price and nutrients per unit (the prices c on top of the "
+              "matrix A). Multiply each column by the amount in the first row and add across: that "
+              "gives the Total column (c.x and A x), which must lie between Min and Max. "
+              f"Only the {len(chosen)} foods used are shown; matrix.csv has all {len(table.foods)}.", ""]
+    lines += matrix_markdown(chosen, solution_matrix(chosen, limits, sol, table.units), table)
     return "\n".join(lines) + "\n"

@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from diet.data import build_food_table, build_limits, load_core_tables, load_scenario  # noqa: E402
 from diet.model import Food, Limit, explain_infeasible, solve_diet, verify_certificate  # noqa: E402
 
-SCENARIOS = ["raw_ingredients", "ready_to_eat"]
+SCENARIOS = ["raw_ingredients", "ready_to_eat", "any_food"]
 
 
 def solve(name, **changes):
@@ -24,8 +24,12 @@ def solve(name, **changes):
 def independent_totals(scenario, amounts):
     """Add up every component straight from the raw files, without diet/data.py."""
     def rows(key):
-        with open(scenario.files[key], encoding="utf-8-sig", newline="") as fh:
-            return list(csv.DictReader(fh))
+        files = scenario.files[key] if key == "foods" else [scenario.files[key]]
+        out = []
+        for file in files:
+            with open(file, encoding="utf-8-sig", newline="") as fh:
+                out += list(csv.DictReader(fh))
+        return out
     foods = {r["food_id"]: r for r in rows("foods")}
     usda = {(r["ndb_no"], r["nutrient_number"]): float(r["value_per_100g"]) for r in rows("usda_extract")}
     labels = {(r["nutrients_from"], r["component"]): float(r["amount_per_unit"]) for r in rows("label_nutrients")}
@@ -100,11 +104,16 @@ class Scenarios(unittest.TestCase):
     def test_cost_recomputed_from_shelf_prices(self):
         for name in SCENARIOS:
             scenario, table, _, sol = solve(name)
-            with open(scenario.files["foods"], encoding="utf-8", newline="") as fh:
-                foods = {r["food_id"]: r for r in csv.DictReader(fh)}
+            options = {}        # every row for each food: a food in two lists has two
+            for file in scenario.files["foods"]:
+                with open(file, encoding="utf-8", newline="") as fh:
+                    for r in csv.DictReader(fh):
+                        options.setdefault(r["food_id"], []).append(r)
             cost = 0.0
             for fid, units in sol.amounts.items():
-                f = foods[fid]
+                # the cheaper way to prepare it counts (DECISIONS.md D18)
+                f = min(options[fid], key=lambda r: float(r["cook_kwh_per_kg"] or 0) * scenario.electricity_usd_per_kwh
+                        + float(r["active_min_per_kg"] or 0) / 60 * scenario.time_value_usd_per_hour)
                 if f["unit"] == "100 g":
                     per = float(f["price_usd"]) / float(f["package_size"]) * 100 / float(f["edible_fraction"])
                     per += float(f["cook_kwh_per_kg"]) * 0.1 * scenario.electricity_usd_per_kwh
@@ -118,8 +127,16 @@ class Scenarios(unittest.TestCase):
         _, table, _, _ = solve("ready_to_eat")
         self.assertTrue(all(i.cost_fuel == 0 and i.cost_time == 0 for i in table.info.values()))
 
+    def test_more_foods_never_cost_more(self):
+        """Example 3 may use every food of example 2, at the same cost (no cooking costs in either)."""
+        *_, rte = solve("ready_to_eat")
+        *_, everything = solve("any_food")
+        *_, raw_free = solve("raw_ingredients", electricity_usd_per_kwh=0.0, time_value_usd_per_hour=0.0)
+        self.assertLessEqual(everything.cost, rte.cost + 1e-12)
+        self.assertLessEqual(everything.cost, raw_free.cost + 1e-12)
+
     def test_free_cooking_time_example_in_tutorial(self):
-        """TUTORIAL.md section 9 quotes this result."""
+        """TUTORIAL.md section 11 quotes this result."""
         _, table, _, sol = solve("raw_ingredients", time_value_usd_per_hour=0.0)
         self.assertEqual(f"{sol.cost:.2f}", "2.07")
         self.assertGreater(sol.amounts["flour_white"], 0)

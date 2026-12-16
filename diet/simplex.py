@@ -9,7 +9,7 @@ It solves
 Every kind of rule fits this one form: a maximum "total <= M" is written as
 "-total >= -M". The caller (diet/model.py) does that conversion.
 
-How it works, in short (TUTORIAL.md section 5 explains it with pictures):
+How it works, in short (TUTORIAL.md section 5 explains it step by step):
 
 1. Each ">=" row becomes an equation by adding a "surplus" or "slack" variable.
 2. Phase 1 finds any corner of the feasible region, using temporary

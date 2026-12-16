@@ -1,0 +1,10 @@
+rule,name,bound,unit,extra_cost_per_unit_stricter
+min,choline_mg,550,mg,0.00104151
+min,calcium_mg,1000,mg,0.000532844
+min,energy_kcal,2000,kcal,0.000240831
+min,vitamin_c_mg,90,mg,0.00418668
+food_max,multivitamin,1,tablet,0.318299
+min,potassium_mg,3400,mg,8.33529e-05
+min,vitamin_k_ug,120,ug,0.000118421
+min,linoleic_acid_g,17,g,0.000750977
+min,sodium_mg,1500,mg,2.94318e-06

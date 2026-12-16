@@ -1,0 +1,45 @@
+food_id,name,cost_per_unit,units_per_day,reduced_cost
+flour_white,"Wheat flour, white, all-purpose, enriched",0.115741,2.48313,0
+flour_whole_wheat,"Wheat flour, whole grain",0.269841,0,0.106038
+rice_white,"Rice, white, long grain, enriched, uncooked",0.245811,0,0.127226
+pasta_dry,"Spaghetti/macaroni, dry, enriched",0.308201,0,0.172913
+oats_rolled,"Oats, rolled, dry",0.351054,0,0.157914
+beans_pinto_dry,"Beans, dried (pinto)",0.356041,1.51337,0
+lentils_dry,"Lentils, dried",0.310295,0,0.030281
+peanut_butter,"Peanut butter, smooth",0.35097,0,0.0582182
+oil_soybean,Vegetable (soybean) oil,0.273145,0.27288,0
+sugar_white,"Sugar, white, granulated",0.205688,0,0.111784
+salt_iodized,"Salt, table, iodized",0.127527,0.0277145,1.11863e-12
+milk_whole,"Milk, whole, vitamin D added",0.107249,0,0.00619856
+milk_powder_nonfat,"Milk powder, nonfat, instant, vitamins A and D added",1.0841,0.410196,0
+eggs,"Eggs, large",0.383398,1.1912,0
+cheese_cheddar,"Cheese, cheddar",1.27491,0,0.772692
+chicken_whole,"Chicken, whole, raw",0.652946,0,0.508129
+chicken_legs,"Chicken legs, bone-in, raw",0.512793,0,0.392612
+beef_ground,"Beef, ground, 80% lean, raw",1.49052,0,1.33779
+potatoes,"Potatoes, white, raw",0.281305,0,0.125584
+cabbage,"Cabbage, green, raw",0.214947,0.463687,0
+carrots,"Carrots, raw",0.257614,0,0.167764
+onions,"Onions, yellow, raw",0.23189,0,0.160428
+tomatoes,"Tomatoes, red, raw",0.613408,0,0.518644
+lettuce_romaine,"Lettuce, romaine, raw",0.879489,0,0.797968
+bananas,"Bananas, raw",0.222181,0,0.121515
+strawberries,"Strawberries, raw",1.10261,0,0.821176
+multivitamin,"Multivitamin/multimineral tablet (Equate Complete, Adults)",0.0491,1,0
+bread_white,"Bread, white, enriched, sliced",0.41336,0,0.244325
+tortillas_flour,"Flour tortillas, shelf stable",0.436508,0,0.255953
+crackers_saltine,Saltine crackers,0.414462,0,0.264622
+cereal_toasted_oats,"Toasted oat cereal, fortified",0.484029,0,0.00521179
+beans_pinto_canned,"Pinto beans, canned, with liquid",0.195721,0,0.102228
+tuna_canned,"Light tuna in water, canned, drained",0.761222,0,0.685255
+sardines_canned,"Sardines in oil, canned, drained, with bones",1.21106,0,0.842344
+salmon_canned,"Pink salmon, canned, with bones and liquid",0.827355,0,0.560295
+chicken_canned,"Chicken breast, canned, with broth",0.875088,0,0.738531
+green_beans_canned,"Green beans, canned, with liquid",0.189735,0,0.149765
+corn_canned,"Sweet corn, canned, with liquid",0.178739,0,0.121663
+spinach_canned,"Spinach, canned, with liquid",0.344918,0,0.158543
+tomatoes_canned,"Tomatoes, canned, diced, in juice",0.23352,0,0.136025
+peanuts_roasted,"Peanuts, dry roasted, salted",0.568783,0,0.26788
+raisins,Raisins,0.772487,0,0.589747
+apples,Apples,0.19433,0,0.146595
+oranges,"Oranges, navel",0.304752,0.0202663,0

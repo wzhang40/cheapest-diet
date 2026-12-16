@@ -65,7 +65,7 @@ look, and each can be changed without touching the code.
   cholesterol, omega-6/omega-3 balance, calcium/phosphorus balance and
   food-group rules. They guard against long-term disease, not short-term harm.
 - **Trade-offs:** Example 1 gets about 54% of its energy from fat. A fat limit
-  can be added as data (TUTORIAL.md section 10: $2.62 instead of $2.52).
+  can be added as data (TUTORIAL.md section 11: $2.62 instead of $2.52).
 
 ## D5. Which form of a nutrient each upper limit applies to (2026-12-14)
 
@@ -231,3 +231,44 @@ look, and each can be changed without touching the code.
   return gets a leading `'`, so a spreadsheet can't treat it as a formula.
   Numbers are written as numbers.
 - **Trade-offs:** None for normal use.
+
+## D18. A scenario may name several foods files (2026-12-16)
+
+- **Context:** Example 3 uses every food of examples 1 and 2. A scenario could
+  name only one foods file, and 11 foods are in both lists.
+- **Options:** (a) a third foods file that copies both lists (no code change,
+  but two copies of every price to keep in step); (b) let `"foods"` be a list
+  of files, with a rule for a food that appears in more than one; (c) one
+  catalogue of all foods, with each scenario choosing from it (a larger
+  rearrangement of the data).
+- **Decision:** (b). The solver and the model are unchanged; only the loader
+  reads a list (at most 10 files). A food in two files must be the same
+  purchase: the same nutrient source, unit, price, package, edible share and
+  min/max, or the files are refused. Its preparation may differ (oats boiled
+  in one list, soaked in the other); the cheaper preparation is kept, which is
+  what the solver would choose anyway, since the nutrients are the same. On a
+  tie the first file listed wins. Fresh tomatoes had two IDs (`tomatoes` and
+  `tomatoes_fresh`) and now have one.
+- **Trade-offs:** About 30 lines of loader code and five tests, instead of
+  none. In return every price lives in exactly one row per list, and a
+  mismatch between lists is caught instead of silently doubled.
+
+## D19. Show each answer as a matrix (2026-12-16)
+
+- **Context:** The request was to show each solution in matrix form: the
+  nutrients (and price) of every food, the amount of each food, the combined
+  totals and their allowed ranges, hidden on a phone and readable on a large
+  screen.
+- **Options:** for the page, a script that shows and hides the table, or the
+  HTML `<details>` element; for the content, only the foods used, or every food.
+- **Decision:** `<details>`, which opens and closes with a tap and needs no
+  script, so the page keeps its strict policy and works in Lockdown Mode. Two
+  per example, both closed at first: the foods used, and every food. Tables
+  scroll sideways on a phone, keep the row names in view, and use the full
+  width of a large screen. Food columns are labeled with their IDs, turned on
+  their side to keep columns narrow; the full name shows on hover. Numbers have
+  about 4 significant digits on the page and 6 in `matrix.csv` (every food,
+  for spreadsheets). `run.py core` prints the matrix for the foods used.
+- **Trade-offs:** The page grows from about 6 KB to about 140 KB, still
+  small. A food's own limit (the one-tablet rule) appears as an extra row
+  rather than as part of A.

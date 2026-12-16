@@ -22,7 +22,7 @@ apples,"Apples",fresh,usda_sr28:09003,100 g,2.38,1360.8,g,0.90,0,0,,,Walmart.com
 oranges,"Oranges, navel",fresh,usda_sr28:09202,100 g,3.76,1814.4,g,0.68,0,0,,,Walmart.com (4 lb bag),2026-12,Peel = 32% (USDA refuse)
 carrots,"Carrots, raw",fresh,usda_sr28:11124,100 g,2.08,907.2,g,0.89,0,0,,,Walmart.com (2 lb bag),2026-12,
 cabbage,"Cabbage, green, raw",fresh,usda_sr28:11109,100 g,0.78,453.6,g,0.80,0,0,,,Walmart.com (price per lb),2026-12,
-tomatoes_fresh,"Tomatoes, raw",fresh,usda_sr28:11529,100 g,2.532,453.6,g,0.91,0,0,,,BLS average price (U.S. city average),2026-11,
+tomatoes,"Tomatoes, raw",fresh,usda_sr28:11529,100 g,2.532,453.6,g,0.91,0,0,,,BLS average price (U.S. city average),2026-11,
 oil_soybean,"Vegetable (soybean) oil",packaged,usda_sr28:04044,100 g,3.57,1307,g,1.00,0,0,,,Walmart.com (Great Value 48 fl oz),2026-12,
 sugar_white,"Sugar, white",packaged,usda_sr28:19335,100 g,0.933,453.6,g,1.00,0,0,,,BLS average price (U.S. city average),2026-11,
 salt_iodized,"Salt, iodized",packaged,usda_sr28:02047,100 g,0.94,737.1,g,1.00,0,0,,,Walmart.com (Great Value 26 oz),2026-12,

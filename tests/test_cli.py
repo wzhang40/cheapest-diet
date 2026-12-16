@@ -40,6 +40,8 @@ class CommandLine(unittest.TestCase):
         core = run("core", out / "food_table.csv", out / "limits.csv", "--out", self.tmp / "core")
         self.assertEqual(core.returncode, 0, core.stderr)
         self.assertIn("Lowest cost: 2.52", core.stdout)
+        self.assertIn("The solution as a matrix", core.stdout)
+        self.assertTrue((self.tmp / "core" / "matrix.csv").is_file())
 
     def test_bad_input_gives_code_2_and_writes_nothing(self):
         bad = self.tmp / "bad.json"

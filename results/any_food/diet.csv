@@ -1,0 +1,10 @@
+food_id,name,unit,units_per_day,eat_g_per_day,buy_g_per_day,cost_per_day,of_which_purchase,of_which_fuel,of_which_time,price_source,price_date
+beans_pinto_dry,"Beans, dried (pinto)",100 g,1.51337,151.337,151.337,0.538821,0.538821,0,0,BLS average price (U.S. city average),2026-11
+eggs,"Eggs, large",100 g,1.1912,119.12,135.363,0.456702,0.456702,0,0,BLS average price (U.S. city average),2026-11
+milk_powder_nonfat,"Milk powder, nonfat, instant, vitamins A and D added",100 g,0.410196,41.0196,41.0196,0.444696,0.444696,0,0,Walmart.com (Great Value 64 oz),2026-12
+flour_white,"Wheat flour, white, all-purpose, enriched",100 g,2.48313,248.313,248.313,0.287399,0.287399,0,0,BLS average price (U.S. city average),2026-11
+cabbage,"Cabbage, green, raw",100 g,0.463687,46.3687,57.9609,0.0996681,0.0996681,0,0,Walmart.com (price per lb),2026-12
+oil_soybean,Vegetable (soybean) oil,100 g,0.27288,27.288,27.288,0.0745357,0.0745357,0,0,Walmart.com (Great Value 48 fl oz),2026-12
+multivitamin,"Multivitamin/multimineral tablet (Equate Complete, Adults)",tablet,1,,,0.0491,0.0491,0,0,Walmart.com (200 count),2026-12
+oranges,"Oranges, navel",100 g,0.0202663,2.02663,2.98034,0.00617618,0.00617618,0,0,Walmart.com (4 lb bag),2026-12
+salt_iodized,"Salt, table, iodized",100 g,0.0277145,2.77145,2.77145,0.00353434,0.00353434,0,0,Walmart.com (Great Value 26 oz),2026-12

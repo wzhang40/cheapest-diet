@@ -1,4 +1,4 @@
-"""Build index.html, the project's static web page, from the two scenarios.
+"""Build index.html, the project's static web page, from the three scenarios.
 
   python3 tools/make_page.py --out index.html [--overwrite]
 
@@ -20,9 +20,10 @@ sys.path.insert(0, str(ROOT))
 
 from diet.data import build_food_table, build_limits, load_scenario  # noqa: E402
 from diet.model import solve_diet, verify_certificate  # noqa: E402
+from diet.report import matrix_foods, short, solution_matrix  # noqa: E402
 
 REPO = "https://github.com/wzhang40/cheapest-diet"
-SCENARIOS = ["scenarios/raw_ingredients.json", "scenarios/ready_to_eat.json"]
+SCENARIOS = ["scenarios/raw_ingredients.json", "scenarios/ready_to_eat.json", "scenarios/any_food.json"]
 STYLE = """
   :root { color-scheme: light dark; }
   body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
@@ -32,7 +33,26 @@ STYLE = """
   .cost { font-size: 1.25rem; font-weight: 600; margin: 0.25rem 0; }
   .note, footer { font-size: 0.9rem; opacity: 0.85; }
   section { margin: 2rem 0; }
+  details { margin: 0.5rem 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
+  .wide { overflow-x: auto; width: calc(100vw - 3rem); margin-left: calc(50% - 50vw + 1.5rem); }
+  table.m { width: auto; font-size: 0.75rem; margin: 0.5rem 0; }
+  table.m th, table.m td { padding: 0.15rem 0.4rem; white-space: nowrap; }
+  table.m td { text-align: right; font-variant-numeric: tabular-nums; }
+  table.m th[scope="row"] { position: sticky; left: 0; background: Canvas; }
+  table.m th.food { vertical-align: bottom; }
+  table.m th.food span { writing-mode: vertical-rl; transform: rotate(180deg); }
+  table.m tr.x td, table.m td.t { font-weight: 700; }
+  table.m td.z { opacity: 0.4; }
+  table.m td.u { text-align: left; }
 """
+
+
+MATRIX_NOTE = ("<p class=\"note\">Each example below can also show its answer as a matrix. "
+               "Each food is a column: its price and nutrients in one unit (100 g, or one tablet). "
+               "The amount row says how many units to eat a day. Multiply each column by its amount and "
+               "add along a row to get the Total, which must lie between Min and Max. The matrices are "
+               "wide: on a phone, scroll sideways; a large screen shows more at once.</p>")
 
 
 def esc(text: str) -> str:
@@ -44,13 +64,45 @@ def fingerprint(text: str) -> str:
     return "sha256-" + base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
 
 
-def scenario_section(path: str) -> str:
+def solve(path: str):
     scenario = load_scenario(ROOT / path)
     table = build_food_table(scenario)
     limits, _, _ = build_limits(scenario, table)
     sol = solve_diet(table.foods, limits)
     if sol.status != "optimal" or verify_certificate(table.foods, sol):
         raise SystemExit(f"{path}: no checked answer, page not built")
+    return scenario, table, limits, sol
+
+
+def matrix_details(title: str, foods, table, limits, sol) -> str:
+    """The solution as A x, in a block that stays closed until tapped (no script needed)."""
+    rows = solution_matrix(foods, limits, sol, table.units)
+    head = ("<tr><th scope=\"col\">Row</th>"
+            + "".join(f"<th scope=\"col\" class=\"food\" title=\"{esc(table.info[f.id].name)}\"><span>{esc(f.id)}</span></th>"
+                      for f in foods)
+            + "<th scope=\"col\">Total</th><th scope=\"col\">Min</th><th scope=\"col\">Max</th>"
+              "<th scope=\"col\">At a limit</th></tr>")
+    body = ["<tr><th scope=\"row\">unit_of_food</th>"
+            + "".join(f"<td>{esc(table.info[f.id].unit)}</td>" for f in foods) + "<td></td>" * 4 + "</tr>"]
+    for r in rows:
+        cells = "".join(f"<td class=\"z\">0</td>" if v == 0 else f"<td>{esc(short(v))}</td>" for v in r.values)
+        total_class = " class=\"t\"" if r.at_limit else ""
+        row_class = " class=\"x\"" if r.name == "amount" else ""
+        # Most row names end with their unit (protein_g); the others get it in brackets.
+        # Leaving out a separate unit column keeps the table narrow on a phone.
+        label = r.name if not r.unit or r.name.endswith("_" + r.unit) else f"{r.name} ({r.unit})"
+        body.append(f"<tr{row_class}><th scope=\"row\">{esc(label)}</th>"
+                    f"{cells}<td{total_class}>{esc(short(r.total))}</td>"
+                    f"<td>{esc(short(r.min))}</td><td>{esc(short(r.max))}</td><td class=\"u\">{esc(r.at_limit)}</td></tr>")
+    return "\n".join([
+        f"<details><summary>{esc(title)}</summary>",
+        "<div class=\"wide\"><table class=\"m\">",
+        f"<thead>{head}</thead>", "<tbody>", *body, "</tbody></table></div>",
+        "</details>"])
+
+
+def scenario_section(path: str) -> str:
+    scenario, table, limits, sol = solve(path)
     chosen = sorted((f for f in table.foods if sol.amounts[f.id] > 1e-9),
                     key=lambda f: -f.cost * sol.amounts[f.id])
     rows = []
@@ -72,14 +124,30 @@ def scenario_section(path: str) -> str:
         f"<p class=\"note\">{len(chosen)} of {len(table.foods)} foods chosen. "
         f"Every nutrient total, the rules that set the price, and the sources: "
         f"<a href=\"{REPO}/blob/main/results/{slug}/summary.md\">full results</a>.</p>",
+        matrix_details(f"Show the solution as a matrix: the {len(chosen)} foods used",
+                       chosen, table, limits, sol),
+        matrix_details(f"Show the full matrix: all {len(table.foods)} foods",
+                       matrix_foods(table.foods, sol), table, limits, sol),
         "</section>"])
+
+
+def glance() -> str:
+    rows = []
+    for path in SCENARIOS:
+        scenario, table, _, sol = solve(path)
+        used = sum(1 for f in table.foods if sol.amounts[f.id] > 1e-9)
+        rows.append(f"<tr><td><a href=\"#{Path(path).stem}\">{esc(scenario.name)}</a></td>"
+                    f"<td class=\"n\">${sol.cost:.2f}</td><td class=\"n\">${sol.cost * 365:,.0f}</td>"
+                    f"<td class=\"n\">{used} of {len(table.foods)}</td></tr>")
+    return "\n".join(["<table>", "<tr><th>Example</th><th class=\"n\">A day</th><th class=\"n\">A year</th>"
+                      "<th class=\"n\">Foods used</th></tr>", *rows, "</table>"])
 
 
 def build() -> str:
     style_hash = fingerprint(STYLE)
     csp = (f"default-src 'none'; style-src '{style_hash}'; base-uri 'none'; "
            "form-action 'none'; require-trusted-types-for 'script'")
-    body = "\n".join(scenario_section(p) for p in SCENARIOS)
+    body = "\n".join([glance(), MATRIX_NOTE] + [scenario_section(p) for p in SCENARIOS])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

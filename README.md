@@ -11,16 +11,25 @@ Live summary: https://wzhang40.github.io/cheapest-diet/
 > This is the output of a math model, not medical or dietary advice. The diets
 > are built to meet nutrient targets at the lowest cost, not to taste good.
 
-## Two examples, same method
+## Three examples, same method
 
 | Example | What can be bought | Cost per day | Foods chosen |
 | --- | --- | --- | --- |
 | [Raw ingredients](results/raw_ingredients/summary.md) | 27 raw or simply processed foods, cooked at home on an electric stove; fuel and hands-on time (at the federal minimum wage) count as costs | **$2.52** | peanut butter, lentils, dried pinto beans, nonfat milk powder, eggs, cabbage, soybean oil, iodized salt, 1 multivitamin |
 | [Ready to eat, water only](results/ready_to_eat/summary.md) | 28 foods sold ready to eat, many with several ingredients (bread, cereal, peanut butter, canned fish, beans and vegetables), for someone with only filtered room-temperature water: no stove, no hot water, no refrigerator | **$4.42** | nonfat milk powder, canned pink salmon, soaked rolled oats, cabbage, peanut butter, canned pinto beans, soybean oil, a multivitamin every 2 to 3 days |
+| [Any food, cooking free](results/any_food/summary.md) | all 44 foods of both lists, in a kitchen with a stove and a refrigerator; fuel and time are not counted, so only the shelf price matters | **$1.96** | white flour, dried pinto beans, eggs, nonfat milk powder, cabbage, soybean oil, iodized salt, a little orange, 1 multivitamin |
 
 Without eggs (which need cooking), choline becomes the expensive nutrient, and
-milk powder and canned salmon take two thirds of the cost.
-[TUTORIAL.md](TUTORIAL.md) sections 7 and 8 explain both answers.
+milk powder and canned salmon take two thirds of the cost of example 2. In
+example 3, almost all of the saving over example 1 comes from free cooking, not
+from the extra foods: ready-to-eat foods are convenient, not cheap.
+[TUTORIAL.md](TUTORIAL.md) sections 7 to 9 explain the answers.
+
+Each answer can also be read as one matrix: a column per food with its price
+and nutrients per unit, the amount of each food, the totals, and the allowed
+range of each total (`matrix.csv` in each results folder; on the
+[web page](https://wzhang40.github.io/cheapest-diet/), tap "Show the solution as
+a matrix"). TUTORIAL.md section 3 explains how to read it.
 
 ## Run it
 
@@ -64,9 +73,9 @@ diet/simplex.py       the linear-program solver
 diet/model.py         foods + limits -> rules -> solve; the optimality check
 diet/data.py          reads and checks every input file
 diet/report.py        writes the results
-scenarios/*.json      one file per example: which data files, electricity price, value of time
+scenarios/*.json      one file per example: which data files (one or more foods files), electricity price, value of time
 data/                 the inputs you can edit (see below)
-results/              the output of both examples, made by run.py
+results/              the output of the three examples, made by run.py (summary.md, matrix.csv, ...)
 examples/tiny/        the two-food example from the tutorial
 tools/                rebuild the USDA extract, the tutorial figure and the web page (tools/README.md)
 tests/                python3 -m unittest
@@ -86,8 +95,10 @@ The data files, all plain CSV or JSON:
 | `data/profiles/*.json` | person | `body_weight_kg`, `energy_kcal` |
 
 To change the person, the foods, the prices or the rules, copy the file, edit
-the copy, and point a copy of the scenario at it. No code changes are needed;
-TUTORIAL.md section 10 shows each case.
+the copy, and point a copy of the scenario at it. A scenario can name several
+foods files; a food listed in more than one must have the same price, package
+and nutrient source in each, and counts once. No code changes are needed;
+TUTORIAL.md section 11 shows each case.
 
 ## Limits
 
@@ -95,7 +106,7 @@ Checked and enforced; anything outside them is refused with a message naming
 the file, line and column:
 
 - each input file at most 5,000,000 bytes, UTF-8 text;
-- at most 500 foods and 200 nutrients;
+- at most 500 foods and 200 nutrients, and at most 10 foods files per scenario;
 - names and text fields at most 300 characters; IDs are lower-case letters,
   digits and `_`, at most 64 characters;
 - prices above $0 and at most $10,000; edible fraction above 0 and at most 1;
@@ -104,7 +115,7 @@ the file, line and column:
 - formulas in `derived_components.csv` may contain only numbers, names, `+`,
   `-` and `*`.
 
-What the model leaves out (TUTORIAL.md section 11): nutrient absorption and
+What the model leaves out (TUTORIAL.md section 12): nutrient absorption and
 interactions, cooking losses, taste and variety, package sizes, price changes,
 and nutrients with no data for most foods (biotin, chromium, molybdenum,
 chloride, fluoride). Amounts are continuous, so the plan can ask for 0.37 of a
@@ -117,6 +128,9 @@ tablet. Prices are a snapshot from November and December 2026.
 | The solver finds the cheapest diet | Tested automatically: 400 random problems compared with exact brute force; Beale's cycling example; a duality proof checked for every answer |
 | The same solver agreed with SciPy's HiGHS on 3,000 random problems | Tested by hand once while building (2026-12-15); not repeated in CI because SciPy isn't in the standard library |
 | Nutrient totals and costs are right | Tested automatically: recomputed from the raw data files without the tool's code |
+| Each `matrix.csv` adds up: every row times the amounts gives its total, inside its range | Tested automatically, reading only the committed `matrix.csv` files |
+| A longer food list never costs more | Tested automatically: example 3 costs no more than example 2, or example 1 with free cooking |
+| The matrices open and close on a phone without any script, and scroll sideways | Tested by hand in headless Chrome at 390 and 2,560 pixels wide (2026-12-16) |
 | Bad input is refused, never run | Tested automatically: broken copies of every kind of file |
 | `results/`, `index.html`, the tutorial figure and the costs quoted in README.md and TUTORIAL.md match the code | Tested automatically: regenerated and compared |
 | Works on Linux, macOS and Windows, Python 3.10 to 3.13 | Tested automatically in CI (3.10 and 3.13 on each system); 3.11 and 3.12 by hand on Linux (2026-12-15) |

@@ -6,13 +6,13 @@ re-run it yourself, and change it for your own needs.
 
 > This is a math exercise, not medical or dietary advice. The plan it finds is
 > built to *meet* nutrient targets at the lowest cost. It is not built to taste
-> good, and it ignores many things real nutrition depends on (section 11).
+> good, and it ignores many things real nutrition depends on (section 12).
 
-Contents: 0 run it · 1 the question · 2 rice and beans · 3 many foods ·
-4 minimums and maximums · 5 how the computer finds the answer · 6 where the
-numbers come from · 7 example 1: raw ingredients · 8 example 2: ready-to-eat
-foods and water only · 9 check it yourself · 10 change it · 11 what it ignores ·
-glossary
+Contents: 0 run it · 1 the question · 2 rice and beans · 3 many foods, and
+the matrix · 4 minimums and maximums · 5 how the computer finds the answer ·
+6 where the numbers come from · 7 example 1: raw ingredients · 8 example 2:
+ready-to-eat foods and water only · 9 example 3: any food, cooking free ·
+10 check it yourself · 11 change it · 12 what it ignores · glossary
 
 ---
 
@@ -24,10 +24,11 @@ standard library and never connects to the internet.
 ```bash
 python3 run.py solve scenarios/raw_ingredients.json --out my_results
 python3 run.py solve scenarios/ready_to_eat.json    --out my_results_2
+python3 run.py solve scenarios/any_food.json        --out my_results_3
 python3 -m unittest                                  # run every check
 ```
 
-Each `solve` prints a summary and writes eight files into the folder you name
+Each `solve` prints a summary and writes nine files into the folder you name
 (it refuses to replace an existing folder unless you add `--overwrite`). The
 same files, made by the same commands, are in [results/](results/).
 
@@ -120,7 +121,7 @@ the same as the hand calculation. The two input files are tiny; open them.
 
 ---
 
-## 3. From 2 foods to many: the same idea, more letters
+## 3. From 2 foods to many: the same idea, more letters, and a matrix
 
 The raw-ingredient example has 27 foods and 42 nutrient rules. You can't draw
 27 dimensions, but the algebra is the same.
@@ -152,6 +153,29 @@ The solver needs exactly two tables, and nothing about where they came from:
 the results folder, so you can feed them back to `run.py core` and get the same
 answer. Everything else in the project (prices, labels, profiles, cooking cost)
 only exists to fill in those two tables.
+
+### The same thing as a matrix
+
+Put the rice-and-beans numbers in one table, one column per food:
+
+| Row | Rice | Beans | Total | Min | Max |
+| --- | --: | --: | --: | --: | --: |
+| amount x (units a day) | 4.370 | 1.167 | | | |
+| cost c (per unit) | $0.25 | $0.36 | $1.51 | | |
+| energy (kcal per unit) | 365 | 347 | 2,000 | 2,000 | |
+| protein (g per unit) | 7.1 | 21.4 | 56 | 56 | |
+
+Each Total is its row times the amounts, added up: for energy,
+`365 × 4.370 + 347 × 1.167 = 2,000`. The nutrient rows are the matrix A, the
+cost row is c and the amounts are x, so the Total column holds A x and c·x.
+Every Total must lie between its Min and Max. The whole problem and its answer
+fit in this one table, however many foods there are.
+
+`run.py core` prints this table for the foods used, and both commands write it
+for every food to `matrix.csv`. Each example's `summary.md` shows the foods
+used, and the web page has two tables for each example that open with a tap:
+the foods used, and every food. They are wide: on a phone, scroll sideways; a
+large screen shows more of them at once.
 
 ### Why "linear" is a reasonable model
 
@@ -222,7 +246,7 @@ The raw-ingredient example takes 288 pivots and well under a second.
 - `tests/test_simplex.py` makes 400 small random problems and solves each one a
   completely different way: it lists every corner using exact fractions (no
   rounding at all) and picks the cheapest. The two answers must agree.
-- Every answer comes with a proof that nothing cheaper exists (section 9.2),
+- Every answer comes with a proof that nothing cheaper exists (section 10.2),
   and `run.py` checks that proof before writing any result.
 - While building it, the same solver was compared with SciPy's HiGHS, a
   professional solver, on 3,000 random problems: they agreed on all 3,000.
@@ -304,10 +328,10 @@ daily amount unlikely to cause harm.
 
 ### 6.5 A scenario ties it together
 
-A scenario file (`scenarios/*.json`) names the foods file, the profile, the
-rules and the other data files, plus the electricity price and the value of an
-hour. The two examples below share every file except the foods file and those
-two prices.
+A scenario file (`scenarios/*.json`) names the foods file (or several), the
+profile, the rules and the other data files, plus the electricity price and the
+value of an hour. The three examples below share every file except the foods
+files and those two prices.
 
 ---
 
@@ -417,7 +441,7 @@ cost*: how much cheaper per 100 g it would need to be before the plan used it
 The model may choose 0.37 tablet a day. In practice that is one tablet every
 2 or 3 days: the vitamins and minerals in it are stored by the body, so an
 average over a few days is what matters. If you'd rather take one tablet every
-day, set its `min_units` to 1 in a copy of the foods file (section 10). The
+day, set its `min_units` to 1 in a copy of the foods file (section 11). The
 plan then shifts a little (more salmon, less cabbage) and costs $4.43 per day.
 
 ### Food safety
@@ -430,9 +454,55 @@ bulging, leaking or badly dented.
 
 ---
 
-## 9. Check it yourself
+## 9. Example 3: any food, cooking free
 
-### 9.1 Add up one nutrient by hand
+`scenarios/any_food.json` asks: what is the cheapest diet if every food from
+both lists can be bought, and cooking costs nothing? It imagines a kitchen with
+a stove and a refrigerator, and counts neither fuel nor time, so only the shelf
+price matters.
+
+The model is the same. The scenario simply names both foods files instead of
+one. A food that is in both lists (peanut butter, milk powder, oats, cabbage
+and seven others) is the same thing bought at the same price, so it counts
+once: 27 + 28 − 11 = 44 foods. The tool refuses two rows for one food with
+different prices. If the two rows prepare it differently (oats boiled or
+soaked), the cheaper way counts, which is what the solver would pick anyway.
+
+The answer is **$1.96 per day** (about $716 a year), using 9 of the 44 foods:
+
+| Food | Eat per day |
+| --- | --- |
+| White flour (as flatbread) | 248 g |
+| Dried pinto beans | 151 g |
+| Eggs | 119 g (about 2.4 large eggs) |
+| Nonfat milk powder | 41 g |
+| Green cabbage | 46 g |
+| Soybean oil | 27 g |
+| Iodized salt | 3 g |
+| Oranges | 2 g |
+| Multivitamin | 1 tablet |
+
+Full results: [results/any_food/summary.md](results/any_food/summary.md).
+
+### Where the 56 cents went
+
+Example 3 is 56 cents a day cheaper than example 1. Is that thanks to the
+extra foods or to free cooking? Run example 1 again with the electricity price
+and the value of time set to 0: it also costs $1.96, only 0.03 cents more. So
+almost all of the saving is free cooking. Once an hour of rolling flatbread and
+a long simmer of beans cost nothing, white flour and dried beans become the
+cheapest energy and protein, and peanut butter drops out.
+
+The ready-to-eat foods add just one item: 2 g of orange, which supplies the
+last 1.2 mg of vitamin C. Linear programs often do this, because the cheapest
+corner can use a sliver of a food to meet one rule exactly. You could skip the
+orange and be about 1 mg short of 90 mg of vitamin C, or eat a whole orange
+now and then. Ready-to-eat foods are convenient, not cheap: in example 2 you
+pay for not cooking.
+
+## 10. Check it yourself
+
+### 10.1 Add up one nutrient by hand
 
 Protein in example 1, using the amounts from `results/raw_ingredients/diet.csv`
 (units of 100 g) and the protein per unit from
@@ -458,9 +528,9 @@ butter) + 50.42 (oats) + 29.87 (beans) + 17.09 (cabbage) + 0.03 (oil) =
 550.00 mg, exactly the minimum (the rounded numbers add up to 549.99). The
 tablet has no choline, so it can't help here.
 
-### 9.2 Run the tests
+### 10.2 Run the tests
 
-`python3 -m unittest` runs more than 50 checks. The main ones:
+`python3 -m unittest` runs about 60 checks. The main ones:
 
 1. The rice-and-beans answer equals the hand solution (section 2).
 2. The solver agrees with exact brute force on 400 random problems, survives
@@ -480,10 +550,12 @@ tablet has no choline, so it can't help here.
    purpose and makes sure the check notices.
 6. Bad input files (negative prices, missing columns, text where a number should
    be, code where a formula should be) are refused with a clear message.
-7. The results in this repository, the web page, the picture in section 2 and
+7. Each `matrix.csv`, read on its own, adds up: every row times the amounts
+   gives its Total, and every Total is inside its range.
+8. The results in this repository, the web page, the picture in section 2 and
    the costs quoted in this tutorial all match a fresh run.
 
-### 9.3 Look for surprises
+### 10.3 Look for surprises
 
 `missing_values.csv` in each results folder lists every value the data didn't
 have; these count as zero. For example, iodine is unknown for most foods, so
@@ -491,7 +563,7 @@ the plans get their iodine from milk powder, eggs, salt and the tablet.
 
 ---
 
-## 10. Change it
+## 11. Change it
 
 None of these changes touches the code. Make a copy of a scenario in the
 `scenarios` folder (so its `../data/...` paths still work), change the copy,
@@ -515,6 +587,9 @@ eggs, example 1 costs $3.20 per day.
 the foods file (in units: 100 g, or tablets).
 
 **Change a price.** Edit `price_usd` in a copy of the foods file.
+
+**Combine food lists.** `"foods"` can name several files, as in example 3:
+`"foods": ["../data/foods_raw_ingredients.csv", "../data/my_foods.csv"]`.
 
 **Add a food.** Add a row to a copy of the foods file:
 
@@ -565,7 +640,7 @@ in `data/label_nutrients.csv`, and `max_units` from its label.
 
 ---
 
-## 11. What this version ignores
+## 12. What this version ignores
 
 - How well nutrients are absorbed, and how foods affect each other.
 - Vitamin losses during cooking (example 1 uses values for raw food).
@@ -575,8 +650,8 @@ in `data/label_nutrients.csv`, and `max_units` from its label.
 - Nutrients with no data for most foods: biotin, chromium, molybdenum, chloride
   and fluoride are not checked. Water isn't counted; drink water separately.
 - Long-term health rules that aren't needed to survive: example 1 gets about
-  54% of its energy from fat, example 2 about 36% (section 10 shows how to add
-  a fat limit).
+  54% of its energy from fat, example 2 about 36% and example 3 about 20%
+  (section 11 shows how to add a fat limit).
 - People's real needs differ, and the targets are averages built to cover most
   healthy adults. Pregnancy, illness, children and older adults need other
   numbers.

@@ -17,7 +17,7 @@ script.
     fixed pattern, required columns must be present and appear once, unknown
     scenario keys are refused, and a JSON key may not appear twice.
   - Sizes are capped: 5,000,000 bytes per file, 500 foods, 200 nutrients,
-    300 characters per text field. The solver stops after a fixed number of
+    10 foods files per scenario, 300 characters per text field. The solver stops after a fixed number of
     pivots, so it can't run forever.
   - A scenario's file paths are resolved relative to the scenario file. They
     are only ever read, and only as CSV or JSON.
@@ -31,7 +31,8 @@ script.
 - **A wrong answer presented as right.** Every answer is checked with an LP
   duality certificate before it is written; if the check fails, nothing is
   written and the exit code is 4.
-- **The web page.** `index.html` has no script. Its Content Security Policy is
+- **The web page.** `index.html` has no script; its tables open and close
+  with the HTML `<details>` element. Its Content Security Policy is
   `default-src 'none'`, with only its own style block allowed by SHA-256
   fingerprint, plus `base-uri 'none'`, `form-action 'none'` and
   `require-trusted-types-for 'script'`. All text in it is escaped, and it links

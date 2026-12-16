@@ -130,6 +130,40 @@ class Files(unittest.TestCase):
         self.scenario.write_text(json.dumps(data), encoding="utf-8")
         self.assertRefused("not found")
 
+    def use_two_food_files(self):
+        data = json.loads(self.scenario.read_text(encoding="utf-8"))
+        data["foods"] = ["../data/foods_raw_ingredients.csv", "../data/foods_ready_to_eat.csv"]
+        self.scenario.write_text(json.dumps(data), encoding="utf-8")
+
+    def test_two_food_files_count_a_shared_food_once(self):
+        self.use_two_food_files()
+        scenario = load_scenario(self.scenario)
+        table = build_food_table(scenario)
+        ids = [f.id for f in table.foods]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(ids), 44)               # 27 + 28, with 11 foods in both lists
+        # Oats are boiled in the first list and soaked in the second: the cheaper way is kept.
+        self.assertEqual(table.info["oats_rolled"].cost_fuel + table.info["oats_rolled"].cost_time, 0)
+
+    def test_shared_food_must_have_the_same_price(self):
+        self.use_two_food_files()
+        self.edit("data/foods_ready_to_eat.csv", 'usda_sr28:16098,100 g,3.98,', 'usda_sr28:16098,100 g,2.98,')
+        self.assertRefused("also in foods_raw_ingredients.csv")
+
+    def test_foods_list_checked(self):
+        for bad in [[], 5, ["../data/foods_raw_ingredients.csv"] * 11, ["../data/foods_raw_ingredients.csv", 3]]:
+            data = json.loads(self.scenario.read_text(encoding="utf-8"))
+            data["foods"] = bad
+            self.scenario.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(InputError, msg=repr(bad)):
+                self.build()
+
+    def test_same_file_twice_is_refused(self):
+        data = json.loads(self.scenario.read_text(encoding="utf-8"))
+        data["foods"] = ["../data/foods_raw_ingredients.csv", "../data/foods_raw_ingredients.csv"]
+        self.scenario.write_text(json.dumps(data), encoding="utf-8")
+        self.assertRefused("listed twice")
+
     def test_profile_out_of_range(self):
         self.edit("data/profiles/reference_adult.json", '"body_weight_kg": 70', '"body_weight_kg": 7000')
         self.assertRefused("body_weight_kg")

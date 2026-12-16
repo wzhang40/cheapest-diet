@@ -12,9 +12,11 @@ What this project taught, especially surprises and mistakes. Lessons marked **(g
 ## Portability
 
 - **Python 3.12 changed how `sum()` adds floats (general).** It now compensates for rounding, so the same program printed 7.2e-16 on 3.11 and 6.9e-16 on 3.12, and committed results stopped matching. `math.fsum` is exactly rounded on every version.
-- **Test on the oldest version you claim (general).** Formatting a `Fraction` with `,` works only from Python 3.13. The Linux and macOS runners happened to have 3.13 or newer and passed; only the Windows runner (3.12) caught it. CI now runs 3.10 and 3.13 on three systems.
+- **Test on the oldest version you claim (general).** Formatting a `Fraction` with `,` works only from Python 3.13. The Linux and macOS runners happened to have 3.13 or newer and passed; only the Windows runner (3.12) caught it. CI now runs 3.10 and 3.13 on three systems. A backslash inside an f-string's `{...}` is the same trap (3.12 and later only); compiling with the oldest Python before pushing caught it.
 
 ## The model
+
+- **Ask where a saving comes from.** Example 3 (any food, cooking free) is 56 cents a day cheaper than example 1, but example 1 with free cooking is cheaper by the same amount: the 44-food list added only 0.03 cents. Ready-to-eat foods are convenient, not cheap.
 
 - **A strange answer can mean a missing food, not a strange world.** The first ready-to-eat run chose 1.37 kg of raw cabbage a day for its choline. Adding two common canned foods (salmon, chicken) cut the cost from $5.98 to $4.42 and the cabbage to 160 g.
 - **Without eggs, choline is the hardest nutrient to get cheaply.** Its shadow price rose ninefold in the water-only example.

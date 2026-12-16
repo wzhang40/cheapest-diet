@@ -27,7 +27,8 @@ from pathlib import Path
 
 from diet.data import InputError, build_food_table, build_limits, load_core_tables, load_scenario
 from diet.model import explain_infeasible, solve_diet, verify_certificate
-from diet.report import OutputExists, core_tables, csv_text, num, scenario_files, write_folder
+from diet.report import (OutputExists, core_tables, csv_text, matrix_csv, matrix_foods, matrix_text,
+                         num, scenario_files, solution_matrix, write_folder)
 
 
 def report_no_diet(status: str, foods, limits) -> int:
@@ -71,14 +72,19 @@ def run_core(args) -> int:
         return 4
     rows = [[f.id, num(sol.amounts[f.id]), num(f.cost * sol.amounts[f.id])] for f in foods]
     totals = [[lim.component, num(sol.totals[lim.component]), num(lim.min), num(lim.max)] for lim in limits]
+    columns = matrix_foods(foods, sol)
     write_folder(Path(args.out), {
         "amounts.csv": csv_text(["food_id", "units_per_day", "cost_per_day"], rows),
-        "totals.csv": csv_text(["component", "total", "min", "max"], totals)}, args.overwrite)
+        "totals.csv": csv_text(["component", "total", "min", "max"], totals),
+        "matrix.csv": matrix_csv(columns, solution_matrix(columns, limits, sol))}, args.overwrite)
     print(f"Lowest cost: {num(sol.cost)}")
     for f in foods:
         if sol.amounts[f.id] > 0:
             print(f"  {f.id}: {num(sol.amounts[f.id])} units")
-    print(f"Results written to {Path(args.out)}")
+    used = [f for f in columns if sol.amounts[f.id] > 1e-9]
+    print("\nThe solution as a matrix (foods used; matrix.csv has every food):")
+    print(matrix_text(used, solution_matrix(used, limits, sol)))
+    print(f"\nResults written to {Path(args.out)}")
     return 0
 
 
